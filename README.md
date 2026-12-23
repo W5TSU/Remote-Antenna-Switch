@@ -16,6 +16,10 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 
 **[Wireless Remote](wireless-remote/README.md)**: a second board for WiFi control, powered over the coax, with firmware, build instructions and a [users manual](wireless-remote/MANUAL.md). New design, not built yet.
 
+**[Six antenna box](wireless-remote/case/README.md)**: a 3D printed case that holds two switch boards and the Wireless Remote, and clamps to a mast. This is a computer drawing. The case has not been printed yet.
+
+![Six antenna box on a mast, seen from below, with the six antenna jacks, the COAX jack and the WiFi antenna labeled](wireless-remote/case/images/6-antenna-on-mast.png)
+
 ## Files
 
 | File | Use |
