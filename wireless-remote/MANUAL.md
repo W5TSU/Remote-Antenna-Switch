@@ -207,6 +207,8 @@ Your settings are kept.
 | Added SWR | 1.10 or less for both boxes (calculated, without the switch board) |
 | Added loss | About 0.1 dB for both boxes (calculated, without the switch board) |
 
+These are not measured yet. The [projected specifications](../SPECIFICATIONS.md) explain them and point out the least certain ones, such as power on 160 meters.
+
 ## Commands for programmers
 
 | Request | What it does | Needs key |

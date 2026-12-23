@@ -223,7 +223,7 @@ To show board 2's selections on board 1's lights, connect K3 or K4 on board 1 to
 | Current | About 75 mA for each selected antenna |
 | Control | Connect the terminal to − to select |
 | Relays | TE RT314012, 16 A, two for each antenna |
-| Relay speed | About 8 ms on, 6 ms off |
+| Relay speed | About 7 ms on, 3 ms off (typical) |
 | Impedance | 50 ohms |
 | Board | 85 x 85 mm, 1.6 mm thick |
 
@@ -239,6 +239,8 @@ These are the **original designer's** measurements on a 12-antenna, 4-radio vers
 | 21 MHz | 1.17 | 0.07 dB |
 | 28.4 MHz | 1.24 | 0.10 dB |
 | 50.6 MHz | 1.50 | 0.27 dB |
+
+See the [projected specifications](SPECIFICATIONS.md) for expected power, isolation and temperature.
 
 The switch is best suited to **1.8 to 30 MHz**. It is not meant for VHF or UHF.
 

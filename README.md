@@ -12,6 +12,8 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 
 ![Top of the board](images/board-top.png)
 
+**[Projected specifications](SPECIFICATIONS.md)** and **[roadmap](ROADMAP.md)**. Nothing has been measured yet.
+
 **[Wireless Remote](wireless-remote/README.md)**: a second board for WiFi control, powered over the coax, with firmware, build instructions and a [users manual](wireless-remote/MANUAL.md). New design, not built yet.
 
 ## Files
@@ -23,6 +25,7 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 | `orders/digikey-bom.csv` | Parts to upload to DigiKey |
 | `orders/oshpark-gerbers.zip` | Backup if the KiCad upload fails |
 | `docs/build_manual.py` | Redraws the diagrams and rebuilds the PDF |
+| `docs/projected_specs.py` | The calculations behind the projected specifications |
 | `assets/w5tsu-logo-black.svg`, `-white.svg` | The W5TSU logo in black and white, any size |
 | `assets/make_logo.py`, `add_logo.py` | Draws the logo, and puts it on both boards |
 | `kicad/` | The designer's original KiCad files, for reference. **Do not order this board.** It has the hole problems listed below. |

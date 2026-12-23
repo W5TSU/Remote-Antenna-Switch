@@ -51,6 +51,8 @@ There is a [3D printed case](case/README.md) for 3 or 6 antennas, with a mast mo
 | SWR added, both ends together | 1.10 or less (calculated) |
 | Loss, both ends together | About 0.1 dB (calculated) |
 
+See the [projected specifications](../SPECIFICATIONS.md) for more figures and the weak spots. **On 160 meters, start at 25 W.** A 13.8 V supply is better than 12 V.
+
 - **Nothing between the two boards may block or short DC.** That rules out most antenna tuners, many lightning arrestors, and some SWR meters. Put them on the radio side of the shack-end board, or use arrestors made to pass DC.
 - **Turn off the 12 V before you connect or disconnect the coax,** and before connecting an antenna analyzer.
 - All the safety rules in the [users manual](../MANUAL.md) still apply. No 12 V still means no antenna.
