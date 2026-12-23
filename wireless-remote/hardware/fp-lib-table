@@ -1,1 +1,2 @@
-(fp_lib_table (version 7) (lib (name "wireless-remote")(type "KiCad")(uri "${KIPRJMOD}/wireless-remote.pretty")(options "")(descr "Parts made for this board")))
+(fp_lib_table (version 7) (lib (name "wireless-remote")(type "KiCad")(uri "${KIPRJMOD}/wireless-remote.pretty")(options "")(descr "Parts made for this board"))
+ (lib (name "parts")(type "KiCad")(uri "${KIPRJMOD}/parts.pretty")(options "")(descr "Footprints of the ordered parts, from the KiCad library")))

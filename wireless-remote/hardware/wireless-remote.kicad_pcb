@@ -284,6 +284,17 @@
 			(uuid "0c810bc9-602d-4678-a6b6-9169ca5e5e9a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/SO239_083-1R_four_screws.step"
+			(offset
+				(xyz 0 0 -1.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 180 0 0)
+			)
+		)
 	)
 	(footprint "wireless-remote:PTC_MF-R075"
 		(layer "F.Cu")
@@ -414,6 +425,17 @@
 			(uuid "a0706b16-9f43-4d74-913f-979507e21c2f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/PTC_MF-R075.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 		(layer "F.Cu")
@@ -1791,6 +1813,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/parts.3dshapes/Heatsink_507302B00000G.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
@@ -2740,6 +2773,17 @@
 			(uuid "675315d1-4330-42f0-b7c7-f970c4dfea63")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/Choke_FT82_16turns.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 		(layer "F.Cu")
@@ -7851,6 +7895,17 @@
 			(uuid "d3a8e57a-99c9-462e-961c-d605d4731a2a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/SO239_083-1R_four_screws.step"
+			(offset
+				(xyz 0 0 -1.6)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 180 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
@@ -13241,7 +13296,7 @@
 			(uuid "35e11a25-3d98-4e06-b023-b7a3fa0abcdc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+		(model "${KIPRJMOD}/parts.3dshapes/LED_D5.0mm_Green.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14258,7 +14313,7 @@
 			(uuid "8910c183-ab03-49cd-b980-4479172fc750")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_USB.3dshapes/USB_B_OST_USB-B1HSxx_Horizontal.step"
+		(model "${KIPRJMOD}/parts.3dshapes/USB_B_61729-0010BLF.step"
 			(offset
 				(xyz 0 0 0)
 			)

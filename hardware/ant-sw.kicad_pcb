@@ -604,6 +604,17 @@
 			(uuid "42aaf336-14b3-4be6-85d4-b0a6a2505f90")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/Relay_DPDT_Schrack-RT2-FormC_RM5mm.step"
+			(offset
+				(xyz -0.17 -3.75 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -0)
+			)
+		)
 	)
 	(footprint "ok1hra:Relay-FTR-F1CA-VF"
 		(layer "F.Cu")
@@ -1110,6 +1121,17 @@
 			(uuid "905ea42a-453b-4e5f-95d0-2c3cee3db5b9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/Relay_DPDT_Schrack-RT2-FormC_RM5mm.step"
+			(offset
+				(xyz -0.17 -3.749998993 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0.0000022918311808)
+			)
+		)
 	)
 	(footprint "ok1hra:Relay-FTR-F1CA-VF"
 		(layer "F.Cu")
@@ -1616,6 +1638,17 @@
 			(uuid "7da50df0-5cd6-4c1b-9224-166c19332fde")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/Relay_DPDT_Schrack-RT2-FormC_RM5mm.step"
+			(offset
+				(xyz -0.17 -3.75 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -0)
+			)
+		)
 	)
 	(footprint "ok1hra:Relay-FTR-F1CA-VF"
 		(layer "F.Cu")
@@ -2124,6 +2157,17 @@
 			(uuid "974e4acc-2bb7-4e96-ab42-4abe3f1315f8")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/Relay_DPDT_Schrack-RT2-FormC_RM5mm.step"
+			(offset
+				(xyz -0.17 -3.75 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -0)
+			)
+		)
 	)
 	(footprint "ok1hra:Relay-FTR-F1CA-VF"
 		(layer "F.Cu")
@@ -2630,6 +2674,17 @@
 			(uuid "f09b9432-6532-4cd6-8e4e-9f6e1773321e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/Relay_DPDT_Schrack-RT2-FormC_RM5mm.step"
+			(offset
+				(xyz -0.17 -3.75 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -0)
+			)
+		)
 	)
 	(footprint "ok1hra:Relay-FTR-F1CA-VF"
 		(layer "F.Cu")
@@ -3136,6 +3191,17 @@
 			(uuid "368b4597-e540-4784-8e32-f0c4a8741dad")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/Relay_DPDT_Schrack-RT2-FormC_RM5mm.step"
+			(offset
+				(xyz -0.17 -3.75 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -0)
+			)
+		)
 	)
 	(footprint "Mechan:ARK500-3-BIG"
 		(locked yes)
@@ -3348,15 +3414,15 @@
 			(uuid "9331da92-700d-4f93-b5e9-f23619152ab5")
 		)
 		(embedded_fonts no)
-		(model "walter/conn_screw/mors_3p.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/TerminalBlock_Phoenix_PT-1,5-3-5.0-H_1x03_P5.00mm_Horizontal.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 4.99937 1.414214 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 -180)
 			)
 		)
 	)
@@ -3572,15 +3638,15 @@
 			(uuid "3eb4c07a-712b-4350-a82b-ca705c5ecd00")
 		)
 		(embedded_fonts no)
-		(model "walter/conn_screw/mors_3p.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/TerminalBlock_Phoenix_PT-1,5-3-5.0-H_1x03_P5.00mm_Horizontal.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 4.99937 1.414214 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 180)
+				(xyz 0 0 -180)
 			)
 		)
 	)
@@ -3844,6 +3910,17 @@
 			(uuid "5d92aa1c-6df8-4c98-a9d2-18329f850bba")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 5.08 -0.0000000000000006 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -180)
+			)
+		)
 	)
 	(footprint "ok1hra:prokovka-0.5"
 		(locked yes)
@@ -9777,15 +9854,15 @@
 			(uuid "3ff5d9f4-688f-4afb-909c-9614ab963776")
 		)
 		(embedded_fonts no)
-		(model "discret/capa_2pas_5x5mm.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -2.5 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 -0)
 			)
 		)
 	)
@@ -9913,15 +9990,15 @@
 			(uuid "58f8fc92-7fee-4ecc-b320-f78a9539e32a")
 		)
 		(embedded_fonts no)
-		(model "discret/capa_2pas_5x5mm.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -2.5 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 -0)
 			)
 		)
 	)
@@ -10049,15 +10126,15 @@
 			(uuid "dee12391-8b73-4525-aab8-f590c2dca5c6")
 		)
 		(embedded_fonts no)
-		(model "discret/capa_2pas_5x5mm.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -2.5 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 -0)
 			)
 		)
 	)
@@ -10185,15 +10262,15 @@
 			(uuid "2dd33404-0330-4007-883d-90af97d9cb35")
 		)
 		(embedded_fonts no)
-		(model "discret/capa_2pas_5x5mm.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -2.5 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 -0)
 			)
 		)
 	)
@@ -10375,6 +10452,17 @@
 			(uuid "141ba87e-b747-4f2e-a528-f26555b0cfd2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/RV_Disc_D7mm_W3.6mm_P5mm.step"
+			(offset
+				(xyz 2.754742991 -0.5109485983 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -185.0382742)
+			)
+		)
 	)
 	(footprint "ok1hra:varistor"
 		(layer "F.Cu")
@@ -10554,6 +10642,17 @@
 			(uuid "ec163dce-8376-4643-bf03-5a515dae63c6")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/RV_Disc_D7mm_W3.6mm_P5mm.step"
+			(offset
+				(xyz 2.754742991 -0.5109485983 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -185.0382742)
+			)
+		)
 	)
 	(footprint "ok1hra:varistor"
 		(layer "F.Cu")
@@ -10733,6 +10832,17 @@
 			(uuid "73f5dc5d-c620-4557-ba09-c32965c68922")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/RV_Disc_D7mm_W3.6mm_P5mm.step"
+			(offset
+				(xyz 2.754742991 -0.5109485983 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -185.0382742)
+			)
+		)
 	)
 	(footprint "ok1hra:R-300mil"
 		(layer "F.Cu")
@@ -10866,6 +10976,17 @@
 			(uuid "311e12c4-11fb-4473-8a66-a262ff63c564")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+			(offset
+				(xyz -3.81 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -0)
+			)
+		)
 	)
 	(footprint "ok1hra:R-300mil"
 		(layer "F.Cu")
@@ -10999,6 +11120,17 @@
 			(uuid "4a8ed066-154e-4639-84b8-b6d6d855e273")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+			(offset
+				(xyz -3.81 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -0)
+			)
+		)
 	)
 	(footprint "ok1hra:R-300mil"
 		(layer "F.Cu")
@@ -11132,6 +11264,17 @@
 			(uuid "a4a31e8a-ca3e-42d7-b053-e34ebd71a2a2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+			(offset
+				(xyz -3.81 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -0)
+			)
+		)
 	)
 	(footprint "ok1hra:prokovka-0.5"
 		(locked yes)
@@ -16151,6 +16294,17 @@
 			(uuid "4bc6c941-8584-47ea-aeb6-e5d233ec2701")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 5.08 -0.0000000000000006 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -180)
+			)
+		)
 	)
 	(footprint "ok1hra:varistor"
 		(layer "F.Cu")
@@ -16330,6 +16484,17 @@
 			(uuid "77097713-b834-4f37-a8c8-b626fd7aaf41")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/RV_Disc_D7mm_W3.6mm_P5mm.step"
+			(offset
+				(xyz 2.754742991 -0.5109485983 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -185.0382742)
+			)
+		)
 	)
 	(footprint "ok1hra:Open-HW-100"
 		(locked yes)
@@ -16626,6 +16791,17 @@
 			(uuid "8537efe0-fd0a-47d9-b935-39934f5e41cc")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 5.08 -0.0000000000000006 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -180)
+			)
+		)
 	)
 	(footprint "ok1hra:prokovka-0.5"
 		(locked yes)
@@ -17010,6 +17186,17 @@
 			(uuid "06e404c7-ae66-48a1-a26d-45cc1aa48bd6")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 5.08 -0.0000000000000006 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -180)
+			)
+		)
 	)
 	(footprint "discret:DO-41"
 		(layer "F.Cu")
@@ -17205,6 +17392,17 @@
 			(uuid "86f1c8a8-de03-453f-b5b3-341643ee8b0b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 5.08 -0.0000000000000006 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -180)
+			)
+		)
 	)
 	(footprint "discret:DO-41"
 		(layer "F.Cu")
@@ -17400,6 +17598,17 @@
 			(uuid "5781c797-70b4-466b-b7f0-7808f7f671c2")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 5.08 -0.0000000000000006 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -180)
+			)
+		)
 	)
 	(footprint "ok1hra:prokovka-0.5"
 		(locked yes)
@@ -18591,17 +18800,6 @@
 			(uuid "c156dd1a-e383-466e-ab9c-53b2762b4f3a")
 		)
 		(embedded_fonts no)
-		(model "walter\\pin_strip\\pin_strip_4.wrl"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "w_pin_strip:pin_strip_4"
 		(layer "F.Cu")
@@ -18745,17 +18943,6 @@
 			(uuid "e9aa8ea1-0261-4bad-bf3c-24ae53387c05")
 		)
 		(embedded_fonts no)
-		(model "walter\\pin_strip\\pin_strip_4.wrl"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "ok1hra:prokovka-0.5"
 		(locked yes)
@@ -19655,6 +19842,17 @@
 			(uuid "2e23a651-c011-44bb-8650-79c3480f8a5d")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/SO239_083-1R_one_screw.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "ok1hra:pl-259-1-panel"
 		(layer "B.Cu")
@@ -19960,6 +20158,17 @@
 			(uuid "5a0599b2-3cd7-4165-a125-d7990b7da93f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/SO239_083-1R_one_screw.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "ok1hra:pl-259-1-panel"
 		(layer "B.Cu")
@@ -20265,6 +20474,17 @@
 			(uuid "7a9b1e21-a0c1-4e11-a990-18c83b82d194")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/parts.3dshapes/SO239_083-1R_one_screw.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "ok1hra:pl-259-1-panel"
 		(layer "B.Cu")
@@ -20999,15 +21219,15 @@
 			(uuid "39f71005-8a0a-4777-9eb7-c2aa8735c326")
 		)
 		(embedded_fonts no)
-		(model "discret/leds/led5_vertical_verde.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/LED_D5.0mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 1.27 -0.0000000000000002 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 -180)
 			)
 		)
 	)
@@ -21186,15 +21406,15 @@
 			(uuid "245204e5-2f27-4148-8848-12910c643314")
 		)
 		(embedded_fonts no)
-		(model "discret/leds/led5_vertical_verde.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/LED_D5.0mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 1.27 -0.0000000000000002 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 -180)
 			)
 		)
 	)
@@ -21373,15 +21593,15 @@
 			(uuid "0ebfc443-96e8-4985-a606-c3c3ea61018a")
 		)
 		(embedded_fonts no)
-		(model "discret/leds/led5_vertical_verde.wrl"
+		(model "${KIPRJMOD}/parts.3dshapes/LED_D5.0mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 1.27 -0.0000000000000002 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 -180)
 			)
 		)
 	)
@@ -23268,18 +23488,6 @@
 			)
 		)
 	)
-	(gr_text "Licensed under the Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)\nhttp://creativecommons.org/licenses/by-sa/4.0/\n\nRemoteQTH.com\nhttp://remoteqth.com/modular-antenna-switch.php"
-		(at 0 11 0)
-		(layer "Cmts.User")
-		(uuid "ceffd91d-677b-41c5-a055-a402a4f48d49")
-		(effects
-			(font
-				(size 2 2)
-				(thickness 0.5)
-			)
-			(justify left)
-		)
-	)
 	(gr_text "RemoteQTH.com"
 		(at 10.7 -46.9 0)
 		(layer "F.SilkS")
@@ -23465,6 +23673,18 @@
 				(thickness 0.75)
 			)
 			(justify mirror)
+		)
+	)
+	(gr_text "Licensed under the Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)\nhttp://creativecommons.org/licenses/by-sa/4.0/\n\nRemoteQTH.com\nhttp://remoteqth.com/modular-antenna-switch.php"
+		(at 0 11 0)
+		(layer "Cmts.User")
+		(uuid "ceffd91d-677b-41c5-a055-a402a4f48d49")
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.5)
+			)
+			(justify left)
 		)
 	)
 	(segment

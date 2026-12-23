@@ -223,7 +223,7 @@ To show board 2's selections on board 1's lights, connect K3 or K4 on board 1 to
 | Current | About 75 mA for each selected antenna |
 | Control | Connect the terminal to − to select |
 | Relays | TE RT314012, 16 A, two for each antenna |
-| Relay speed | About 7 ms on, 3 ms off (typical) |
+| Relay speed | 8 ms on, 6 ms off, at most |
 | Impedance | 50 ohms |
 | Board | 85 x 85 mm, 1.6 mm thick |
 

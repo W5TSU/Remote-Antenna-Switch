@@ -18,6 +18,7 @@ Build the shack end first. It is quick, and good practice. To buy the parts, see
 - USB-A to USB-B cable (the square "printer" type) that carries data
 - 24 AWG enameled magnet wire, about 2 feet for each board
 - A nylon M3 screw, nut and two washers for each board
+- A metal M3 x 8 mm screw, nut and a little thermal paste for the heat sink
 
 ## Parts with a direction
 
@@ -97,7 +98,7 @@ Follow the numbers in the picture.
 4. **Small capacitors.** **C12** is 1 uF, marked 105. The others are 100 nF, marked 104.
 5. **U3, SW1, SW2 and F1.** U3's notch goes toward the LEDs.
 6. **J3, J4, J5 and J6.** J5 and J6 are each made from **two** 3-way terminals side by side.
-7. **C7, C9, C14, L2 and U2.** C9 and C14 are the same part. Clip the heat sink onto U2 so that it touches nothing else.
+7. **C7, C9, C14, L2 and U2.** C9 and C14 are the same part. **Bolt the heat sink to U2 before you solder U2:** put a thin smear of thermal paste on U2's metal tab, set the flat of the heat sink against it with the fins pointing **away** from U2, and use an M3 x 8 mm screw and nut. On the board the fins point toward the RF OUT jack. Turned the other way, they hit C8 and C9.
 8. **L1,** as on the shack end.
 9. **D3 (green) and D4 (red).** Long lead to the round pad.
 

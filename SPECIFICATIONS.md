@@ -57,7 +57,7 @@ A loss of 0.2 dB turns about 5 W out of 100 W into heat.
 | Isolation | See the next table | Original |
 | Supply | 12 to 13.8 V DC, 15 V maximum | Datasheet |
 | Current, each selected antenna | 75 mA at 12 V, 86 mA at 13.8 V | Calculated |
-| Relay speed | 7 ms to close, 3 ms to open, plus up to 3 ms of bounce (typical) | Datasheet |
+| Relay speed | 8 ms to close and 6 ms to open, at most, plus 4 to 6 ms of contact bounce | Datasheet |
 | Relay life | More than 30 million operations, if never switched while transmitting | Datasheet |
 | Temperature at the board | −40 to +70 °C | Estimate |
 | Size | 85 x 85 mm | By design |
@@ -123,7 +123,7 @@ Run `python3 docs/projected_specs.py` to repeat the calculations. The designer's
 Sources:
 
 - [OK1HRA's measurements](https://remoteqth.com/modular-antenna-switch.php), June 2016
-- TE Connectivity RT1 relay, Texas Instruments ULN2003A and LM2937, Espressif ESP32-C3-WROOM-02, Bourns MF-R and RLB datasheets
+- The part makers' datasheets, in [docs/datasheets](docs/datasheets/README.md) and [wireless-remote/docs/datasheets](wireless-remote/docs/datasheets/README.md)
 - Fair-Rite 43 material data, February 2020
 
 Licensed under [CC BY-SA 4.0](LICENSE).

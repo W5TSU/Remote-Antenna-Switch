@@ -8,6 +8,7 @@ What comes next, in order. Nothing here has a date.
 - [ ] Get what the parts lists leave out:
   - 24 AWG enameled magnet wire, about 2 feet for each Wireless Remote board
   - A nylon M3 screw, nut and two washers for each choke
+  - An M3 x 8 mm screw, nut and thermal paste for the heat sink on U2
   - A 2.4 GHz antenna, and a U.FL to RP-SMA cable to reach it
   - Short RG-142 coax, heavy solid wire, and M3 screws, nuts and metal spacers
   - A 1 A fuse and holder for the 12 V supply

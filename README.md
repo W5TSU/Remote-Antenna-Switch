@@ -10,7 +10,9 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 
 **[Users manual with wiring diagrams](MANUAL.md)** ([PDF to print](Users-Manual.pdf))
 
-![Top of the board](images/board-top.png)
+![Computer drawing of the finished board](images/3d-top.png)
+
+*Computer drawing. See also the [jack side](images/3d-bottom.png) and the [bare board](images/board-top.png).*
 
 **[Projected specifications](SPECIFICATIONS.md)** and **[roadmap](ROADMAP.md)**. Nothing has been measured yet.
 
@@ -30,6 +32,10 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 | `hardware/ant-sw.kicad_pcb` | The board design, for KiCad 9 |
 | `orders/mouser-bom.csv` | Parts to upload to Mouser |
 | `orders/digikey-bom.csv` | Parts to upload to DigiKey |
+| [`docs/datasheets/`](docs/datasheets/README.md) | Datasheets for the parts |
+| `hardware/parts.pretty/`, `parts.3dshapes/` | KiCad footprints and 3D models of the parts |
+| `tools/` | Draws the missing 3D models, puts them on the boards, and makes the 3D pictures |
+| [`AI-Prompts.md`](AI-Prompts.md) | The prompts to make this whole project again with an AI assistant |
 | `docs/build_manual.py` | Redraws the diagrams and rebuilds the PDF |
 | `docs/projected_specs.py` | The calculations behind the projected specifications |
 | `assets/w5tsu-logo-black.svg`, `-white.svg` | The W5TSU logo in black and white, any size |
@@ -53,5 +59,7 @@ This version has not been built and tested yet.
 ## Credit and license
 
 Original design by **OK1HRA**, [RemoteQTH.com](https://remoteqth.com/modular-antenna-switch.php). The original and this version are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE).
+
+Most footprints and 3D models are from the [KiCad libraries](https://www.kicad.org/libraries/license/), also CC BY-SA 4.0. Datasheets belong to their makers.
 
 Created in [T3 Code](https://t3.codes).

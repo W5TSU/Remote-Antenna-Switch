@@ -2,7 +2,9 @@
 
 Controls the antenna switch over WiFi, with no control cable. Power for the switch and this board comes up the **same coax that carries your signal**.
 
-![Top of the wireless remote board](images/board-top.png)
+![Computer drawing of the finished Wireless Remote](images/3d-top.png)
+
+*Computer drawing. See also the [jack side](images/3d-bottom.png) and the [board from above](images/board-top.png).*
 
 **[Users manual](MANUAL.md)** ([PDF to print](Users-Manual.pdf))
 
@@ -131,5 +133,7 @@ The [users manual](MANUAL.md) covers everyday use, what happens when power or Wi
 | `firmware/test/` | Test of the relay logic, runs on a PC |
 | `cli/antenna.py` | Command line control |
 | `hardware/wireless-remote.pretty/` | Custom part outlines |
+| `hardware/parts.pretty/`, `parts.3dshapes/` | KiCad footprints and 3D models of the parts |
+| [`docs/datasheets/`](docs/datasheets/README.md) | Datasheets for the parts |
 
 Licensed under [CC BY-SA 4.0](../LICENSE). The ready-made firmware also contains Espressif's [Arduino core](https://github.com/espressif/arduino-esp32) 4.0.0, under its own open-source licenses.

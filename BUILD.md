@@ -78,6 +78,8 @@ Hold the board with the screw terminal corner at the **top right**, as in the pi
 
 > **Watch D5.** It sits in line with D4 but faces the **opposite way**.
 
+**Raise D8.** D6 and D8 are too close to lie side by side. Fit D6 flat on the board, then fit D8 about 3 mm above it.
+
 1. Fit all six diodes, but do not solder yet.
 2. Check each band against the table and the **square** pad.
 3. **D6 and D8** are too close together to both lie flat. Raise one a few millimeters so the bodies do not press together.

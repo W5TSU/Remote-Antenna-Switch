@@ -23,5 +23,5 @@ Mouser Part Number,Manufacturer Part Number,Quantity,Customer Part Number,Descri
 653-B3F-1000,B3F-1000,2,SW1 SW2,Push button 6mm
 356-ESP32C3WROM02UN4,ESP32-C3-WROOM-02U-N4,1,U1,"ESP32-C3 WiFi module, external antenna"
 926-LM2937ET-3.3NOPB,LM2937ET-3.3/NOPB,1,U2,Regulator 3.3V 500mA
-532-507302B00,507302B00000G,1,U2 heat sink,Clip-on heat sink TO-220
+532-507302B00,507302B00000G,1,U2 heat sink,Heat sink TO-220 screw mount
 595-ULN2003AN,ULN2003AN,1,U3,Relay driver chip DIP-16
