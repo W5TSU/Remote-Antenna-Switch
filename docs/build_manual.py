@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild the diagrams for MANUAL.md and BUILD.md, and Users-Manual.pdf from MANUAL.md.
+"""Rebuild the diagrams for MANUAL.md and BUILD.md, and both Users-Manual.pdf files from their MANUAL.md.
 
 Needs only Python 3 and Google Chrome:  python3 docs/build_manual.py
 """
-import base64, html, math, re, shutil, subprocess, tempfile
+import base64, html, math, posixpath, re, shutil, subprocess, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -526,29 +526,54 @@ def fig_wr_choke():
     save(s, "../../wireless-remote/images/choke.png")
 
 
+def fig_wr_wiring():
+    s = Svg(1000, 830); k = 4.6; WX, WY, SX, SY = 520, 40, 44, 402
+    art(s, "wireless-top.png", WX, WY, 100 * k, 80 * k, .3); art(s, "top.png", SX, SY, 86 * k, 86.2 * k, .3)
+    w = lambda x, y: (WX + x * k, WY + y * k); q = lambda x, y: (SX + (x + .4) * k, SY + (y + 85.8) * k)
+    for name, xw, sw, c in (("+", 27.5, (62.16, -79.84), RED), ("3", 37.5, (69.23, -72.77), C3), ("2", 42.5, (72.77, -69.23), C2), ("1", 47.5, (76.31, -65.69), C1), ("\u2212", 52.5, (79.84, -62.16), BLK)):
+        a, b = w(xw, 74.3), q(*sw)
+        for col, wd in (("#fff", 8), (c, 5)): s.line([a, (a[0], b[1]), b], col, wd)
+        for x, y in (a, b): s.circ(x, y, 7, "#fff", c, 3)
+        s.circ(a[0], a[1] - 25, 10, "#fff", c, 2); s.text(a[0], a[1] - 19, name, 16, c, "middle", True)
+    # short coax: center conductor and shield are shown separately at each end
+    c1, g1 = w(57, 14), w(47.88, 4.88); c2, g2 = q(2, -8), q(9.12, -9.12); top, left = 14, 16
+    path = [(c1[0], top + 30), (c1[0], top), (left, top), (left, c2[1] - 60)]
+    s.line(path, "#fff", 17); s.line(path, COAX, 13)
+    s.line([(c1[0], top + 30), c1], RED, 5); s.line([(c1[0] - 5, top + 30), g1], "#2e7d32", 5); s.line([(left, c2[1] - 60), (left, c2[1] - 6), c2], RED, 5); s.line([(left + 5, c2[1] - 60), (g2[0], c2[1] - 60), g2], "#2e7d32", 5)
+    for (x, y), c in ((c1, RED), (g1, "#2e7d32"), (c2, RED), (g2, "#2e7d32")): s.circ(x, y, 8, "#fff", c, 4)
+    s.text(270, 50, "Wireless Remote", 22, INK, "middle", True); s.text(270, 76, "parts side up", 16, GREY, "middle"); s.line([(385, 44), (512, 60)], GREY, 2)
+    s.text(60, 380, "Switch board, relay side up", 20, INK, "start", True)
+    s.text(60, 226, "Short RG-142 coax", 18, COAX, "start", True); s.line([(54, 220), (26, 220)], COAX, 2)
+    x = 560; s.text(x, 590, "Five control wires", 19, INK, "start", True); s.text(x, 616, "Connect each mark to the same mark.\nThey also carry 12 V to the switch.", 17)
+    s.text(x, 678, "Coax, at both ends", 19, INK, "start", True); s.circ(x + 8, 700, 7, "#fff", RED, 4); s.text(x + 26, 706, "Center wire: RF OUT to TRX copper", 17); s.circ(x + 8, 730, 7, "#fff", "#2e7d32", 4); s.text(x + 26, 736, "Shield: ground copper at a jack screw", 17)
+    save(s, "../../wireless-remote/images/wiring.png")
+
+
 CSS = """@page{size:letter;margin:17mm 16mm 18mm}body{font:10.8pt/1.45 'Liberation Sans',Arial,sans-serif;color:#1b1f24}
 h1{font-size:25pt;margin:0 0 4mm;border-bottom:3px solid #c62828;padding-bottom:3mm}h2{font-size:16pt;margin:8mm 0 2mm;break-after:avoid}h3{font-size:12.5pt;margin:5mm 0 1.5mm;break-after:avoid}
 p,ul,ol{margin:0 0 2.6mm}p:has(+ p > img){break-after:avoid}li{margin-bottom:1mm}img{display:block;max-width:100%;max-height:118mm;margin:2mm auto 4mm;break-inside:avoid}table{border-collapse:collapse;margin:1mm 0 4mm;break-inside:avoid;font-size:10pt}
-th,td{border:1px solid #b8c0c8;padding:1.4mm 2.6mm;text-align:left;vertical-align:top}th{background:#eef1f4}blockquote{margin:2mm 0 4mm;padding:2.5mm 4mm;border-left:4px solid #c62828;background:#fdf1f1;break-inside:avoid}blockquote p{margin:0}code{font-family:'Liberation Mono',monospace;font-size:.95em}a{color:#1565c0;text-decoration:none}"""
+th,td{border:1px solid #b8c0c8;padding:1.4mm 2.6mm;text-align:left;vertical-align:top}th{background:#eef1f4}blockquote{margin:2mm 0 4mm;padding:2.5mm 4mm;border-left:4px solid #c62828;background:#fdf1f1;break-inside:avoid}blockquote p{margin:0}code{font-family:'Liberation Mono',monospace;font-size:.95em}pre{background:#eef1f4;padding:2.5mm 3.5mm;border-radius:2mm;margin:1mm 0 3.5mm;break-inside:avoid;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#1565c0;text-decoration:none}"""
 
 
-def inline(t):
+def inline(t, base=""):
     t = html.escape(t, quote=False)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
-    t = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", lambda m: f'<img alt="{m[1]}" src="{(ROOT / m[2]).as_uri()}">', t)
+    t = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", lambda m: f'<img alt="{m[1]}" src="{(ROOT / base / m[2]).resolve().as_uri()}">', t)
     def link(m):
         u = m[2]
-        if not re.match(r"https?:|#", u): u = "https://github.com/W5TSU/Remote-Antenna-Switch/blob/main/" + u
+        if not re.match(r"https?:|#", u): u = "https://github.com/W5TSU/Remote-Antenna-Switch/blob/main/" + posixpath.normpath(posixpath.join(base, u))
         return f'<a href="{u}">{m[1]}</a>'
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, t)
     return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
 
 
-def md_html(md):
-    """Convert the small part of Markdown that MANUAL.md uses."""
+def md_html(md, base=""):
+    """Convert the small part of Markdown that the manuals use."""
+    inline = lambda t: globals()["inline"](t, base)
     out = []
     for blk in re.split(r"\n\s*\n", md.strip()):
         L = blk.split("\n")
+        if L[0].startswith("```"): out.append("<pre><code>" + html.escape("\n".join(L[1:-1])) + "</code></pre>"); continue
         if m := re.match(r"(#{1,3}) (.*)", L[0]):
             n = len(m[1]); i = re.sub(r"[^\w\- ]", "", m[2].lower()).replace(" ", "-"); out.append(f'<h{n} id="{i}">{inline(m[2])}</h{n}>')
         elif L[0].startswith("|"):
@@ -564,12 +589,10 @@ def md_html(md):
 def main():
     if not CHROME: raise SystemExit("Google Chrome or Chromium is needed.")
     OUT.mkdir(parents=True, exist_ok=True); BUILD.mkdir(exist_ok=True)
-    for f in (fig_map, fig_mount, fig_hookup, fig_controller, fig_path, fig_join, fig_six, fig_two, fig_parts, fig_polarity, fig_place, fig_diodes, fig_leds, fig_wireless, fig_wr_switch, fig_wr_shack, fig_wr_polarity, fig_wr_choke): f()
-    m = ROOT / "MANUAL.md"
-    if m.exists():
+    for f in (fig_map, fig_mount, fig_hookup, fig_controller, fig_path, fig_join, fig_six, fig_two, fig_parts, fig_polarity, fig_place, fig_diodes, fig_leds, fig_wireless, fig_wr_switch, fig_wr_shack, fig_wr_polarity, fig_wr_choke, fig_wr_wiring): f()
+    for base, title in (("", "Remote Antenna Switch Users Manual"), ("wireless-remote", "Wireless Remote Users Manual")):
         with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / "m.html"; p.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Remote Antenna Switch Users Manual</title><style>{CSS}</style>{md_html(m.read_text())}</html>')
-            chrome("--allow-file-access-from-files", "--no-pdf-header-footer", f"--print-to-pdf={ROOT / 'Users-Manual.pdf'}", p.as_uri())
-
+            p = Path(d) / "m.html"; p.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{title}</title><style>{CSS}</style>{md_html((ROOT / base / "MANUAL.md").read_text(), base)}</html>')
+            chrome("--allow-file-access-from-files", "--no-pdf-header-footer", f"--print-to-pdf={ROOT / base / 'Users-Manual.pdf'}", p.as_uri())
 
 if __name__ == "__main__": main()

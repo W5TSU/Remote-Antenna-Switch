@@ -4,7 +4,9 @@ Controls the antenna switch over WiFi, with no control cable. Power for the swit
 
 ![Top of the wireless remote board](images/board-top.png)
 
-**[Build instructions](BUILD.md)**, including how to program the processor.
+**[Users manual](MANUAL.md)** ([PDF to print](Users-Manual.pdf))
+
+**[Build instructions](BUILD.md)**, including how to program the processor
 
 > **This is a new design. It has not been built or tested.** The circuit and board pass KiCad's checks. The firmware compiles and its logic passes tests on a PC, but it has never run on a real board. The radio figures below are calculated, not measured.
 
@@ -28,7 +30,7 @@ The 12 V has to be put onto the coax in the shack and taken off at the switch. T
 
 Wire **J5** to the switch board terminals, same mark to same mark: **+ 3 2 1 −**. The marks are in the same order on both boards. Join RF OUT to the switch's TRX with a short piece of RG-142 coax: center to center, shield to ground at both ends.
 
-For six antennas, wire **J6** (+ 6 5 4 −) to the second switch board.
+See the [wiring diagram](MANUAL.md#connect-the-remote-to-the-switch-board), which also covers six antennas.
 
 ## Limits
 
@@ -66,7 +68,7 @@ Prices are from Mouser in December 2026. The DigiKey files use manufacturer part
 
 ## Control it over WiFi
 
-After [first-time setup](BUILD.md#step-7-first-time-setup), open **http://antenna-switch.local** in a web browser. There is one button for each antenna.
+After [setting up the WiFi](MANUAL.md#set-up-the-wifi), open **http://antenna-switch.local** in a web browser. There is one button for each antenna.
 
 > **Stop transmitting before you change antennas.** The switch cannot tell when you are transmitting.
 
@@ -105,14 +107,7 @@ Use `antenna=0` for off. The reply looks like this:
 {"antenna":2,"antennas":3,"volts":13.4,"wifi_dbm":-61,"uptime_s":3605,"version":"1.0"}
 ```
 
-### How it behaves
-
-- **Only one antenna at a time.** It opens every relay, waits 50 ms, then closes the new one.
-- **Everything is off after a power cut or restart.** Select your antenna again.
-- **If WiFi drops, the selected antenna stays connected.** If you cannot reconnect, turn the 12 V off and on in the shack.
-- **It will not select an antenna below 9.5 V,** because the relays may not close properly.
-- **One radio only.** It does not support the two-radio arrangement in the users manual.
-- **Keep it on your home network.** The key is sent without encryption, so do not make the switch reachable from the internet.
+The [users manual](MANUAL.md) covers everyday use, what happens when power or WiFi fails, troubleshooting, and all the commands.
 
 ## Files
 

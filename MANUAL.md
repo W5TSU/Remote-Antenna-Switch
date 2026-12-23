@@ -113,6 +113,10 @@ Add a 10 k resistor from each chip input to ground. It keeps the relays off whil
 
 A band decoder also works if its outputs **switch to ground** and can handle 12 V and 100 mA. Decoders that output +12 V will not work with the board built this way.
 
+## Control it over WiFi
+
+The [Wireless Remote](wireless-remote/MANUAL.md) is a second board that lets you choose antennas from a phone or computer. It also powers the switch through the coax. Remove any rotary switch before you connect it.
+
 ## First test
 
 Do these checks before connecting a radio or any antenna.

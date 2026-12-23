@@ -174,9 +174,13 @@ No extra libraries are needed.
 
 Turn off the 12 V and unplug USB.
 
-1. Wire **J5** to the switch board's terminals: **+** to **+**, **3** to **3**, **2** to **2**, **1** to **1** and **−** to **−**.
-2. For six antennas, wire **J6** to the second switch board: **6** to **3**, **5** to **2** and **4** to **1**, plus **+** and **−**.
-3. Join **RF OUT** to the switch's **TRX** with short RG-142 coax. Connect center to center, and the shield to ground at both ends.
+![Wiring between the wireless remote board and the switch board](images/wiring.png)
+
+1. Remove any rotary switch or other controller from the switch board.
+2. Wire **J5** to the switch board's terminals: **+** to **+**, **3** to **3**, **2** to **2**, **1** to **1** and **−** to **−**.
+3. Join **RF OUT** to the switch's **TRX** with short RG-142 coax. The center wire goes to RF OUT and to the bare TRX copper. The shield goes to ground at a jack screw on each board, with a ring terminal.
+
+With both boards in one box, you can leave out the RF OUT jack here and the TRX jack on the switch board. For six antennas, see [Six antennas](MANUAL.md#six-antennas) in the users manual.
 
 ## Step 6: Mount it and fit the WiFi antenna
 
@@ -188,23 +192,9 @@ Turn off the 12 V and unplug USB.
 
 ## Step 7: First-time setup
 
-1. Turn on the 12 V. The red light blinks **quickly**.
-2. On your phone or computer, join the WiFi network **AntennaSwitch-Setup**. The password is **antennaswitch**.
-3. Open **http://192.168.4.1** in a browser. If your phone says there is no internet, stay connected anyway.
-4. Enter your WiFi name and password. It must be a **2.4 GHz** network.
-5. Make up a **control key** of 8 or more characters. You need it to change antennas.
-6. Choose 3 or 6 antennas and save.
-7. Go back to your normal WiFi and open **http://antenna-switch.local**.
+Follow [Set up the WiFi](MANUAL.md#set-up-the-wifi) in the users manual. You can power the board from J3 on the bench for this.
 
-| Red light | Meaning |
-|---|---|
-| Quick blink | Setup mode |
-| Slow blink | Looking for your WiFi |
-| Steady | Connected |
-
-If the name does not open, look for **antenna-switch** in your router's device list and use its address.
-
-**To start over,** for example after a typing mistake in the password, hold **BOOT** for 5 seconds. This erases the settings and returns to setup mode.
+**To start over,** for example after a typing mistake in the password, hold **BOOT** for 5 seconds.
 
 ## Step 8: Final test
 
