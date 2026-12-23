@@ -407,6 +407,27 @@ def fig_leds():
     save(s, "../build/leds.png")
 
 
+def fig_wireless():
+    s = Svg(1000, 620)
+    s.text(150, 34, "IN THE SHACK", 20, GREY, "middle", True); s.text(720, 34, "AT THE ANTENNAS (metal box)", 20, GREY, "middle", True); s.line([(330, 20), (330, 600)], "#c9d1d9", 2, "8 8")
+    s.rect(60, 60, 180, 80, "#fff", INK, 3); s.text(150, 108, "Radio, 100 W max", 18, INK, "middle", True)
+    s.line([(150, 140), (150, 210)], COAX, 7); s.text(166, 182, "RF only", 16, COAX)
+    s.rect(40, 210, 220, 150, PALE, INK, 3, 10); s.text(150, 290, "SHACK END", 21, INK, "middle", True); s.text(150, 314, "bias tee parts only", 15, GREY, "middle"); s.text(150, 236, "RF OUT", 15, INK, "middle", True); s.text(252, 256, "COAX", 15, INK, "end", True); s.text(150, 350, "12V IN/OUT", 15, INK, "middle", True)
+    s.line([(150, 360), (150, 395)], RED, 5); s.rect(134, 395, 32, 50, "#fff", RED, 2.5, 4); s.text(178, 426, "1 A fuse", 16, RED, "start", True); s.line([(150, 445), (150, 480)], RED, 5); s.rect(70, 480, 160, 70, PALE); s.text(150, 521, "12 to 13.8 V DC", 17, INK, "middle", True)
+    s.line([(260, 262), (430, 262)], COAX, 9); s.line([(260, 262), (430, 262)], RED, 2.5); s.text(338, 214, "One coax:", 16, COAX, "start", True); s.text(338, 236, "RF + 12 V", 16, RED, "start", True)
+    s.rect(430, 210, 230, 200, PALE, INK, 3, 10); s.text(545, 300, "SWITCH END", 21, INK, "middle", True); s.text(545, 324, "full board, ESP32", 15, GREY, "middle"); s.text(438, 256, "COAX", 15, INK, "start", True); s.text(652, 256, "RF OUT", 15, INK, "end", True)
+    s.line([(660, 262), (790, 262)], COAX, 7); s.text(725, 246, "RF only", 15, COAX, "middle")
+    s.rect(790, 210, 190, 200, "#dfe9e3", INK, 3, 10); s.text(885, 316, "ANTENNA", 20, INK, "middle", True); s.text(885, 340, "SWITCH", 20, INK, "middle", True); s.text(798, 256, "TRX", 15, INK, "start", True)
+    for i, (x, c) in enumerate(((825, C1), (885, C2), (945, C3))): s.line([(x, 210), (x, 100)], c, 4); s.line([(x - 14, 100), (x, 118), (x + 14, 100)], c, 4); s.text(x, 88, str(i + 1), 18, c, "middle", True)
+    for i, (t_, c) in enumerate((("+", RED), ("3", C3), ("2", C2), ("1", C1), ("\u2212", BLK))):
+        x1, x2, y = 500 + i * 26, 940 - i * 26, 520 - i * 17; s.line([(x1, 410), (x1, y), (x2, y), (x2, 410)], c, 3.5); s.text(x1, 402, t_, 17, c, "middle", True); s.text(x2, 402, t_, 17, c, "middle", True)
+    s.text(720, 550, "5 control wires: connect each mark to the same mark", 16, INK, "middle")
+    s.line([(590, 210), (590, 130)], "#0277bd", 4); s.circ(590, 124, 6, "#0277bd", "#0277bd")
+    for r in (18, 32, 46): s.raw(f'<path d="M{590 - r * .7:.1f} {124 - r * .7:.1f} A{r} {r} 0 0 1 {590 + r * .7:.1f} {124 - r * .7:.1f}" fill="none" stroke="#0277bd" stroke-width="3"/>')
+    s.text(500, 112, "WiFi antenna\noutside the box", 16, "#0277bd", "end")
+    save(s, "../../wireless-remote/images/hookup.png")
+
+
 CSS = """@page{size:letter;margin:17mm 16mm 18mm}body{font:10.8pt/1.45 'Liberation Sans',Arial,sans-serif;color:#1b1f24}
 h1{font-size:25pt;margin:0 0 4mm;border-bottom:3px solid #c62828;padding-bottom:3mm}h2{font-size:16pt;margin:8mm 0 2mm;break-after:avoid}h3{font-size:12.5pt;margin:5mm 0 1.5mm;break-after:avoid}
 p,ul,ol{margin:0 0 2.6mm}p:has(+ p > img){break-after:avoid}li{margin-bottom:1mm}img{display:block;max-width:100%;max-height:118mm;margin:2mm auto 4mm;break-inside:avoid}table{border-collapse:collapse;margin:1mm 0 4mm;break-inside:avoid;font-size:10pt}
@@ -445,7 +466,7 @@ def md_html(md):
 def main():
     if not CHROME: raise SystemExit("Google Chrome or Chromium is needed.")
     OUT.mkdir(parents=True, exist_ok=True); BUILD.mkdir(exist_ok=True)
-    for f in (fig_map, fig_mount, fig_hookup, fig_controller, fig_path, fig_join, fig_six, fig_two, fig_parts, fig_polarity, fig_place, fig_diodes, fig_leds): f()
+    for f in (fig_map, fig_mount, fig_hookup, fig_controller, fig_path, fig_join, fig_six, fig_two, fig_parts, fig_polarity, fig_place, fig_diodes, fig_leds, fig_wireless): f()
     m = ROOT / "MANUAL.md"
     if m.exists():
         with tempfile.TemporaryDirectory() as d:

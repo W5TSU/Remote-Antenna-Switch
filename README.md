@@ -12,6 +12,8 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 
 ![Top of the board](images/board-top.png)
 
+**[Wireless Remote](wireless-remote/README.md)**: a second board for WiFi control, powered over the coax. New design, not built yet.
+
 ## Files
 
 | File | Use |
