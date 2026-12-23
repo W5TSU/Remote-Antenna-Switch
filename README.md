@@ -6,6 +6,10 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 
 **[How to order the boards and parts](ORDERING.md)**
 
+**[Build instructions](BUILD.md)**
+
+**[Users manual with wiring diagrams](MANUAL.md)** ([PDF to print](Users-Manual.pdf))
+
 ![Top of the board](images/board-top.png)
 
 ## Files
@@ -16,6 +20,8 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 | `orders/mouser-bom.csv` | Parts to upload to Mouser |
 | `orders/digikey-bom.csv` | Parts to upload to DigiKey |
 | `orders/oshpark-gerbers.zip` | Backup if the KiCad upload fails |
+| `docs/build_manual.py` | Redraws the diagrams and rebuilds the PDF |
+| `kicad/` | The designer's original KiCad files, for reference. **Do not order this board.** It has the hole problems listed below. |
 | `hardware/original/` | The designer's unmodified files, including the schematic PDF |
 
 ## Changes from the original
