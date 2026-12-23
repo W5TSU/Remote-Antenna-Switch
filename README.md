@@ -2,4 +2,35 @@
 
 # Remote Antenna Switch
 
+A 12 V relay board that connects one of three antennas to a radio. Boards can be combined for up to 12 antennas.
+
+**[How to order the boards and parts](ORDERING.md)**
+
+![Top of the board](images/board-top.png)
+
+## Files
+
+| File | Use |
+|---|---|
+| `hardware/ant-sw.kicad_pcb` | The board. Upload this to OSH Park. |
+| `orders/mouser-bom.csv` | Parts to upload to Mouser |
+| `orders/digikey-bom.csv` | Parts to upload to DigiKey |
+| `orders/oshpark-gerbers.zip` | Backup if the KiCad upload fails |
+| `hardware/original/` | The designer's unmodified files, including the schematic PDF |
+
+## Changes from the original
+
+This is based on rev 0.5 of the Modular Antenna Switch by OK1HRA. The circuit is the same. These changes make the board suit OSH Park:
+
+- 275 small ground and jack holes went from 0.5 mm to 0.3 mm, to leave the copper ring OSH Park requires.
+- Four of those holes were drilled twice in the same place. The duplicates are gone.
+- Four control terminal pads were trimmed back from the two RJ12 mounting holes. Before, each hole cut through two different signals and could have shorted them.
+- The ground copper was refilled with KiCad 9.
+
+This version has not been built and tested yet.
+
+## Credit and license
+
+Original design by **OK1HRA**, [RemoteQTH.com](https://remoteqth.com/modular-antenna-switch.php). The original and this version are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE).
+
 Created in [T3 Code](https://t3.codes).
