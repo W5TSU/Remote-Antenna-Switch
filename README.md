@@ -10,9 +10,9 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 
 **[Users manual with wiring diagrams](MANUAL.md)** ([PDF to print](Users-Manual.pdf))
 
-![Computer drawing of the finished board](images/3d-top.png)
+![Computer drawing of the finished antenna switch and Wireless Remote boards](images/3d-boards.png)
 
-*Computer drawing. See also the [jack side](images/3d-bottom.png) and the [bare board](images/board-top.png).*
+*Computer drawing of both boards. Neither has been built yet. Larger pictures of the switch: [relay side](images/3d-top.png), [jack side](images/3d-bottom.png), [bare board](images/board-top.png).*
 
 **[Projected specifications](SPECIFICATIONS.md)** and **[roadmap](ROADMAP.md)**. Nothing has been measured yet.
 

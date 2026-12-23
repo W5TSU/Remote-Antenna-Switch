@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 STACK = '''(stackup (layer "F.SilkS" (type "Top Silk Screen") (color "White")) (layer "F.Paste" (type "Top Solder Paste"))
@@ -28,3 +28,10 @@ for board, out in (('hardware/ant-sw.kicad_pcb', 'images'), ('wireless-remote/ha
             x0, y0, x1, y1 = ImageChops.difference(bg, Image.new('RGB', im.size, 'white')).convert('L').point(lambda v: 255 if v > 12 else 0).getbbox()
             bg = bg.crop((max(0, x0 - 30), max(0, y0 - 30), min(im.width, x1 + 30), min(im.height, y1 + 30))); bg.thumbnail((1500, 1500))
             bg.quantize(256).save(ROOT / out / f'3d-{side}.png', optimize=True); print(out, side, bg.size, 'touches edge' if min(x0, y0) < 2 or x1 > im.width - 2 or y1 > im.height - 2 else '')
+
+# One picture of both boards, for the README
+pair = Image.new('RGB', (1800, 860), 'white'); d = ImageDraw.Draw(pair)
+for i, (f, name) in enumerate((('images/3d-top.png', 'Antenna switch'), ('wireless-remote/images/3d-top.png', 'Wireless Remote'))):
+    im = Image.open(ROOT / f).convert('RGB'); im.thumbnail((880, 770)); pair.paste(im, (i * 900 + (900 - im.width) // 2, 10 + (770 - im.height) // 2))
+    d.text((i * 900 + 450, 822), name, fill='#1b1f24', font=ImageFont.truetype('DejaVuSans-Bold.ttf', 34), anchor='mm')
+pair.quantize(256).save(ROOT / 'images/3d-boards.png', optimize=True)
