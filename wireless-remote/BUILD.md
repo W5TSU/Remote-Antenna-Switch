@@ -184,6 +184,8 @@ With both boards in one box, you can leave out the RF OUT jack here and the TRX 
 
 ## Step 6: Mount it and fit the WiFi antenna
 
+There is a [3D printed case](case/README.md) for this board with one or two switch boards. For a metal box, follow these steps.
+
 1. Mount the board behind its coax jack with metal spacers, like the shack end.
 2. Push the U.FL plug of the antenna cable straight down onto the socket on U1 until it clicks. It is delicate and only survives a few insertions.
 3. Fit the other end through the wall of the box and screw on the 2.4 GHz antenna.

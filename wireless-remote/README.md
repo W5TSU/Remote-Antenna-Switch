@@ -32,6 +32,12 @@ Wire **J5** to the switch board terminals, same mark to same mark: **+ 3 2 1 −
 
 See the [wiring diagram](MANUAL.md#connect-the-remote-to-the-switch-board), which also covers six antennas.
 
+## Put it in a case
+
+There is a [3D printed case](case/README.md) for 3 or 6 antennas, with a mast mount.
+
+![The 3 antenna case](case/images/3-antenna-open.png)
+
 ## Limits
 
 | Item | Value |
