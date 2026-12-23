@@ -2,6 +2,24 @@
 
 What comes next, in order. Nothing here has a date.
 
+## Now: get ready to build
+
+- [x] Boards and parts ordered, December 2026
+- [ ] Get what the parts lists leave out:
+  - 24 AWG enameled magnet wire, about 2 feet for each Wireless Remote board
+  - A nylon M3 screw, nut and two washers for each choke
+  - A 2.4 GHz antenna, and a U.FL to RP-SMA cable to reach it
+  - Short RG-142 coax, heavy solid wire, and M3 screws, nuts and metal spacers
+  - A 1 A fuse and holder for the 12 V supply
+  - A box: [printed, Bud or Hammond](wireless-remote/case/README.md)
+- [ ] Check the bare boards when they arrive:
+  - The white printing is on both sides
+  - No burrs or loose copper at the two bare copper edges
+  - With a meter, no short between **+** and **−**, or between TRX copper and ground
+- [ ] Count the parts against the lists before soldering
+- [ ] Build one switch board and pass its [first test](MANUAL.md#first-test)
+- [ ] Build the shack end of the Wireless Remote, then the switch end, testing [step by step](wireless-remote/BUILD.md)
+
 ## 1. Measure the real specifications
 
 Replace every figure in the [projected specifications](SPECIFICATIONS.md) with a measured one.
