@@ -428,6 +428,104 @@ def fig_wireless():
     save(s, "../../wireless-remote/images/hookup.png")
 
 
+# ---- Wireless Remote build guide. Part outlines in mm, from wireless-remote/hardware ----
+WR = {"R13": (71.6, 9.7, 81.9, 12.3), "R7": (76.4, 43.8, 79.0, 54.0), "R11": (60.5, 53.7, 70.7, 56.3), "R3": (71.6, 2.7, 81.9, 5.3), "D1": (45.5, 52.6, 55.7, 55.4), "D4": (93.9, 63.2, 99.4, 69.2),
+      "C8": (41.2, 31.0, 43.8, 36.0), "C3": (33.2, 14.6, 37.8, 17.9), "R15": (71.6, 16.7, 81.9, 19.3), "D2": (10.0, 59.7, 22.8, 63.3), "C11": (70.2, 29.0, 72.8, 34.0), "C9": (58.8, 32.0, 63.8, 37.0),
+      "C12": (74.9, 39.1, 80.1, 41.7), "C2": (33.2, 10.1, 37.8, 13.4), "J6": (57.0, 70.2, 87.1, 79.3), "SW2": (91.1, 55.6, 97.2, 61.7), "L1": (2.5, 30.5, 27.5, 55.5), "J5": (25.0, 70.2, 55.0, 79.3),
+      "SW1": (91.1, 46.4, 97.2, 52.5), "R4": (60.5, 43.2, 70.7, 45.8), "R5": (60.5, 46.7, 70.7, 49.3), "R14": (60.5, 50.2, 70.7, 52.8), "F1": (54.9, 40.3, 58.1, 50.8), "C13": (71.6, 13.2, 76.7, 15.8),
+      "R8": (79.6, 43.8, 82.2, 54.0), "D3": (87.4, 63.2, 92.9, 69.2), "R10": (86.0, 43.8, 88.6, 54.0), "U3": (65.7, 59.1, 86.1, 65.5), "C4": (33.2, 19.1, 37.8, 22.4), "C5": (32.7, 43.0, 35.3, 48.0),
+      "C10": (64.7, 31.0, 67.3, 36.0), "J3": (10.0, 70.2, 20.0, 79.3), "C1": (33.2, 5.6, 37.8, 8.9), "R6": (73.2, 43.8, 75.8, 54.0), "R1": (26.0, 27.0, 38.8, 30.2), "C7": (32.2, 55.0, 42.3, 65.0),
+      "C6": (37.2, 43.0, 39.8, 48.0), "U2": (45.0, 30.8, 55.1, 35.3), "U1": (77.9, 21.5, 96.1, 36.0), "R9": (82.8, 43.8, 85.4, 54.0), "L2": (42.7, 38.2, 52.3, 47.8), "R12": (71.6, 6.2, 81.9, 8.8), "R2": (60.5, 39.7, 70.7, 42.3),
+      "J4": (83.5, 4.6, 99.8, 16.8)}
+WR_STEPS = [("#5e35b1", "Surface-mount", "U1  C1 C2 C3 C4"), ("#8e5a2b", "Resistors", "R1 to R15"), (RED, "Diodes", "D1  D2"), ("#d35400", "Small capacitors", "C5 C6 C8 C10 C11 C12 C13"),
+            ("#1565c0", "Chip, buttons, fuse", "U3  SW1 SW2  F1"), ("#00838f", "Connectors", "J3 J4 J5 J6"), ("#37474f", "Tall parts", "C7 C9  L2  U2"), ("#2e7d32", "Choke", "L1"), ("#ad1457", "LEDs", "D3  D4")]
+
+
+def wr_board(s, X, Y, k, fit, steps):
+    art(s, "wireless-top.png", X, Y, 100 * k, 80 * k, .55)
+    for i, (c, _, names) in enumerate(steps):
+        parts = {f"R{n}" for n in range(1, 16)} if "to R15" in names else set(names.split())
+        for n in sorted(parts & fit):
+            x1, y1, x2, y2 = WR[n]; x, y, w, h = X + x1 * k, Y + y1 * k, (x2 - x1) * k, (y2 - y1) * k; mx, my = x + w / 2, y + h / 2
+            if n == "L1":
+                s.circ(mx, my, w / 2, "none", "#fff", 28); s.circ(mx, my, w / 2 - 6, "none", c, 24); s.text(mx, my + 6, "L1", 17, INK, "middle", True); continue
+            if n in ("C7", "C9", "L2", "D3", "D4"): s.circ(mx, my, w / 2, c, "#fff", 2)
+            else: s.rect(round(x, 1), round(y, 1), round(w, 1), round(h, 1), c, "#fff", 1.5, 3)
+            tall = h > w * 1.8; sz = 12 if min(w, h) < 24 else 16
+            if tall: s.raw(f'<text transform="translate({mx + sz * .36:.1f},{my:.1f}) rotate(-90)" font-size="{sz}" fill="#fff" text-anchor="middle" font-weight="700">{n}</text>')
+            else: s.text(mx, my + sz * .36, n, sz, "#fff", "middle", True)
+    white = lambda x1, y1, x2, y2: s.line([(X + x1 * k, Y + y1 * k), (X + x2 * k, Y + y2 * k)], "#fff", 5)
+    if "D1" in fit: white(47.2, 52.8, 47.2, 55.2)
+    if "D2" in fit: white(12.2, 60, 12.2, 63)
+    plus = lambda x, y: (s.circ(X + x * k, Y + y * k, 8, "#fff", RED, 2), s.text(X + x * k, Y + y * k + 6, "+", 17, RED, "middle", True))
+    if "C7" in fit: plus(40.6, 57.6); plus(58.9, 32.6); plus(91.9, 64.6); plus(98.3, 64.6); s.circ(X + 85.4 * k, Y + 62.3 * k, 6, "#fff", "#fff", 0); s.line([(X + 45.4 * k, Y + 31.1 * k), (X + 54.7 * k, Y + 31.1 * k)], "#fff", 4); s.circ(X + 91.9 * k, Y + 24.5 * k, 8, GOLD, "#fff", 2)
+
+
+def fig_wr_switch():
+    s = Svg(1000, 800); k = 7; X, Y = 14, 40
+    s.text(364, 28, "SWITCH END: fit every part", 21, INK, "middle", True); wr_board(s, X, Y, k, set(WR), WR_STEPS)
+    y = 60
+    for i, (c, a, b) in enumerate(WR_STEPS):
+        s.circ(748, y, 16, c, c, 0); s.text(748, y + 6, str(i + 1), 17, "#fff", "middle", True); s.text(774, y - 2, a, 17, INK, "start", True); s.text(774, y + 18, b, 14, GREY); y += 57
+    s.text(730, y + 10, "Leave J7 empty.", 16, INK, "start", True)
+    for i, tx in enumerate(("Marks on the picture", "White stripe on D1, D2: band", "+ : long lead", "White dot on U3: notch end", "White bar on U2: metal tab side", "Gold dot on U1: antenna socket")): s.text((14, 14, 270, 380, 14, 380)[i], (640, 668, 668, 668, 696, 696)[i], tx, 16, INK if i == 0 else GREY, "start", i == 0)
+    save(s, "../../wireless-remote/images/build-switch-end.png")
+
+
+def fig_wr_shack():
+    s = Svg(1000, 660); k = 7; X, Y = 14, 40; fit = {"C1", "C2", "C3", "C4", "C5", "C6", "R1", "L1", "L2", "F1", "D2", "J3"}
+    s.text(364, 28, "SHACK END: fit only the colored parts", 21, INK, "middle", True); wr_board(s, X, Y, k, fit, WR_STEPS)
+    s.text(730, 70, "Fit these 12 parts", 19, INK, "start", True)
+    for i, l in enumerate(("C1 C2 C3 C4", "R1", "D2 (watch the band)", "C5 C6", "F1", "J3", "L2", "L1")): s.text(748, 102 + i * 28, l, 17)
+    s.text(730, 340, "and the two SO-239 jacks.", 17); s.text(730, 400, "Leave everything else\nempty, including D1.", 18, RED, "start", True)
+    s.text(730, 510, "White stripe on D2 = band.", 15, GREY)
+    save(s, "../../wireless-remote/images/build-shack-end.png")
+
+
+def fig_wr_polarity():
+    s = Svg(1000, 640); names = [("Diodes", "D1, D2"), ("LEDs", "D3 green, D4 red"), ("Big capacitors", "C7, C9"), ("Driver chip", "U3"), ("Regulator", "U2"), ("WiFi module", "U1")]
+    foot = ["Band to the square pad, marked K", "Long lead to the ROUND pad", "Long lead to the + mark", "Notch toward the LEDs", "Metal tab toward the coax jacks", "Socket at the top right corner"]
+    for i, ((n, r), ft) in enumerate(zip(names, foot)):
+        x, y = 8 + (i % 3) * 331, 8 + (i // 3) * 316; s.rect(x, y, 322, 306, "#fff", RED, 3, 10); cx, cy = x + 161, y + 158
+        s.text(cx, y + 34, n, 21, INK, "middle", True); s.text(cx, y + 58, r, 16, GREY, "middle"); s.text(cx, y + 288, ft, 17, RED, "middle", True)
+        if i == 0:
+            diode(s, (cx - 110, cy - 25), (cx + 110, cy - 25), 21); s.rect(cx - 124, cy + 36, 28, 28, GOLD, RED, 4, 0); s.circ(cx - 110, cy + 50, 6, "#fff", INK, 1); s.circ(cx + 110, cy + 50, 14, GOLD, GOLD, 0); s.circ(cx + 110, cy + 50, 6, "#fff", INK, 1); s.text(cx - 110, cy + 92, "K", 20, RED, "middle", True); s.line([(cx - 94, cy + 50), (cx - 50, cy + 50)], INK, 2.5); s.line([(cx + 50, cy + 50), (cx + 94, cy + 50)], INK, 2.5); s.rect(cx - 50, cy + 30, 100, 40, "#fff", INK, 2.5, 0); s.line([(cx - 38, cy + 30), (cx - 38, cy + 70)], INK, 6)
+        elif i == 1:
+            a = cx - 70; s.raw(f'<path d="M{a-30} {cy-10} v-26 a30 30 0 0 1 60 0 v26 z" fill="#ef5350" stroke="{RED}" stroke-width="2"/>'); s.rect(a - 36, cy - 12, 66, 11, "#ef5350", RED, 2, 1); s.line([(a - 12, cy), (a - 12, cy + 44)], "#7b8790", 6); s.line([(a + 12, cy), (a + 12, cy + 74)], "#7b8790", 6); s.text(a - 22, cy + 46, "short", 16, INK, "end"); s.text(a + 22, cy + 78, "long", 17, RED, "start", True)
+            r = 46; bx = cx + 85; h = r * .8; w = (r * r - h * h) ** .5; s.raw(f'<path d="M{bx-h:.1f} {cy-w:.1f} A{r} {r} 0 1 1 {bx-h:.1f} {cy+w:.1f} Z" fill="#fff" stroke="{INK}" stroke-width="3"/>'); s.rect(bx - 29, cy - 12, 24, 24, GOLD, INK, 1.5, 0); s.circ(bx - 17, cy, 5, "#fff", INK, 1); s.circ(bx + 17, cy, 13, GOLD, RED, 4); s.circ(bx + 17, cy, 5, "#fff", INK, 1); s.text(bx, cy + 74, "on the board", 15, GREY, "middle")
+        elif i == 2:
+            a = cx - 60; s.rect(a - 34, cy - 70, 68, 90, "#1e4e8c", INK, 2, 6); s.rect(a - 34, cy - 70, 18, 90, "#dfe6ee", INK, 1, 3); s.text(a - 25, cy - 18, "\u2212", 20, INK, "middle", True); s.line([(a - 14, cy + 20), (a - 14, cy + 58)], "#7b8790", 6); s.line([(a + 14, cy + 20), (a + 14, cy + 84)], "#7b8790", 6); s.text(a - 24, cy + 58, "short", 16, INK, "end"); s.text(a + 24, cy + 86, "long (+)", 17, RED, "start", True); s.text(cx + 10, cy - 44, "The stripe marks", 16); s.text(cx + 10, cy - 22, "the minus side.", 16)
+        elif i == 3:
+            s.rect(cx - 95, cy - 38, 190, 76, "#263238", INK, 2, 4); s.circ(cx + 95, cy, 14, "#fff", INK, 2); s.rect(cx + 97, cy - 20, 20, 40, "#fff", "#fff", 0, 0); s.line([(cx + 95, cy - 38), (cx + 95, cy - 14)], INK, 2); s.line([(cx + 95, cy + 14), (cx + 95, cy + 38)], INK, 2); s.text(cx - 10, cy + 6, "ULN2003AN", 18, "#fff", "middle", True)
+            for d in range(8):
+                for q in (-1, 1): s.rect(cx - 86 + d * 23, cy + (40 if q > 0 else -54), 10, 14, "#9aa5ae", INK, 1, 1)
+            s.text(cx + 148, cy - 26, "notch", 16, RED, "end", True); s.text(cx + 84, cy - 64, "pin 1", 15, GREY, "middle")
+        elif i == 4:
+            s.rect(cx - 50, cy - 74, 100, 34, "#b0bec5", INK, 2, 3); s.circ(cx, cy - 57, 10, "#fff", INK, 2); s.rect(cx - 50, cy - 40, 100, 66, "#263238", INK, 2, 3); s.text(cx, cy - 2, "LM2937", 17, "#fff", "middle", True)
+            for d in (-30, 0, 30): s.line([(cx + d, cy + 26), (cx + d, cy + 78)], "#9aa5ae", 7)
+            s.text(cx + 60, cy - 52, "metal tab", 16, RED, "start", True); s.text(cx - 34, cy + 100, "12 V", 14, GREY, "middle"); s.text(cx + 36, cy + 100, "3.3 V", 14, GREY, "middle")
+        else:
+            s.rect(cx - 95, cy - 66, 190, 140, "#37474f", INK, 2, 3); s.rect(cx - 82, cy - 54, 164, 116, "#b0bec5", GREY, 1.5, 3); s.rect(cx + 34, cy - 54, 48, 36, "#37474f", "#37474f", 0, 0); s.circ(cx + 60, cy - 38, 11, GOLD, INK, 2)
+            for d in range(9): s.rect(cx - 99, cy - 60 + d * 14.5, 9, 8, GOLD, INK, .5, 0); s.rect(cx + 90, cy - 60 + d * 14.5, 9, 8, GOLD, INK, .5, 0)
+            s.text(cx - 8, cy + 24, "ESP32-C3", 18, INK, "middle", True)
+    save(s, "../../wireless-remote/images/polarity.png")
+
+
+def fig_wr_choke():
+    s = Svg(1000, 520); cx, cy, ro, ri = 290, 265, 150, 92
+    s.circ(cx, cy, ro, "#455a64", INK, 2); s.circ(cx, cy, ri, "#fff", INK, 2); N = 16; a0, a1 = 100, 350  # degrees, counterclockwise from the right
+    P = lambda r, d: (cx + r * math.cos(math.radians(d)), cy - r * math.sin(math.radians(d)))
+    st = (a1 - a0) / (N - 1)
+    for i in range(N):
+        d = a0 + i * st; s.line([P(ri - 9, d), P(ro + 9, d)], "#d35400", 9); x, y = P(ri - 26, d); s.text(x, y + 5, str(i + 1), 14, INK, "middle", True)
+    s.line([P(ro + 9, a0), (cx, 60), (cx, 38)], "#d35400", 7); s.line([P(ro + 9, a1), (cx + 215, cy), (cx + 235, cy)], "#d35400", 7)
+    s.circ(cx, 34, 13, GOLD, INK, 2); s.circ(cx + 240, cy, 13, GOLD, INK, 2); s.text(cx + 24, 40, "Start: top pad", 18, INK, "start", True); s.text(cx + 170, cy - 26, "End: right pad", 18, INK, "start", True)
+    s.circ(cx, cy, 24, "#eceff1", INK, 2); s.text(cx, cy + 5, "nylon", 14, INK, "middle")
+    s.text(620, 330, "Count the wires inside the hole.", 19, INK, "start", True); s.text(620, 358, "There must be 16.", 19, RED, "start", True)
+    s.text(620, 396, "Keep the turns side by side and never\ncrossing. Leave the gap between the two\nends, at the top right.", 17, GREY)
+    save(s, "../../wireless-remote/images/choke.png")
+
+
 CSS = """@page{size:letter;margin:17mm 16mm 18mm}body{font:10.8pt/1.45 'Liberation Sans',Arial,sans-serif;color:#1b1f24}
 h1{font-size:25pt;margin:0 0 4mm;border-bottom:3px solid #c62828;padding-bottom:3mm}h2{font-size:16pt;margin:8mm 0 2mm;break-after:avoid}h3{font-size:12.5pt;margin:5mm 0 1.5mm;break-after:avoid}
 p,ul,ol{margin:0 0 2.6mm}p:has(+ p > img){break-after:avoid}li{margin-bottom:1mm}img{display:block;max-width:100%;max-height:118mm;margin:2mm auto 4mm;break-inside:avoid}table{border-collapse:collapse;margin:1mm 0 4mm;break-inside:avoid;font-size:10pt}
@@ -466,7 +564,7 @@ def md_html(md):
 def main():
     if not CHROME: raise SystemExit("Google Chrome or Chromium is needed.")
     OUT.mkdir(parents=True, exist_ok=True); BUILD.mkdir(exist_ok=True)
-    for f in (fig_map, fig_mount, fig_hookup, fig_controller, fig_path, fig_join, fig_six, fig_two, fig_parts, fig_polarity, fig_place, fig_diodes, fig_leds, fig_wireless): f()
+    for f in (fig_map, fig_mount, fig_hookup, fig_controller, fig_path, fig_join, fig_six, fig_two, fig_parts, fig_polarity, fig_place, fig_diodes, fig_leds, fig_wireless, fig_wr_switch, fig_wr_shack, fig_wr_polarity, fig_wr_choke): f()
     m = ROOT / "MANUAL.md"
     if m.exists():
         with tempfile.TemporaryDirectory() as d:

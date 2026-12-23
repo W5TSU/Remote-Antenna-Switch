@@ -4,7 +4,9 @@ Controls the antenna switch over WiFi, with no control cable. Power for the swit
 
 ![Top of the wireless remote board](images/board-top.png)
 
-> **This is a new design. It has not been built or tested, and there is no firmware yet.** The circuit and board pass KiCad's checks. The radio figures below are calculated, not measured.
+**[Build instructions](BUILD.md)**, including how to program the processor.
+
+> **This is a new design. It has not been built or tested.** The circuit and board pass KiCad's checks. The firmware compiles and its logic passes tests on a PC, but it has never run on a real board. The radio figures below are calculated, not measured.
 
 ## You need two boards
 
@@ -21,8 +23,6 @@ The 12 V has to be put onto the coax in the shack and taken off at the switch. T
 | J3 (12V IN/OUT) | Leave empty | 12 V supply, through a 1 A fuse |
 
 > **Do not swap J1 and J2.** J1 carries 12 V DC. J2 does not. At the shack end, connecting the radio to J1 puts 12 V into your radio.
-
-> **Do not fit D1 on the shack-end board.**
 
 ## Connect it to the switch board
 
@@ -64,46 +64,55 @@ Prices are from Mouser in December 2026. The DigiKey files use manufacturer part
 - A U.FL to RP-SMA bulkhead cable and a 2.4 GHz antenna. **A metal box blocks WiFi, so the antenna must be outside.**
 - M3 screws and spacers. The board mounts behind the panel on its jack screws, like the switch board.
 
-## Building notes
+## Control it over WiFi
 
-**L1, the choke:** wind **16 turns** of 24 AWG enameled wire on the FT-82-43 core. Each pass through the hole is one turn. Spread the turns over about three quarters of the core so the two ends are apart. Scrape the enamel off the ends before soldering. Hold the core with the nylon screw, never a metal one.
+After [first-time setup](BUILD.md#step-7-first-time-setup), open **http://antenna-switch.local** in a web browser. There is one button for each antenna.
 
-**Parts with a direction:**
+> **Stop transmitting before you change antennas.** The switch cannot tell when you are transmitting.
 
-| Part | How it goes |
-|---|---|
-| D1, D2 | Band to the square pad marked **K** |
-| D3, D4 (LEDs) | Long lead to the **round** pad. The square pad is the short lead. |
-| C7, C9 | Long lead to **+**. The stripe on the can marks the other side. |
-| U3 | Notch at the end with the notch mark, toward the LEDs |
-| U2 | Metal tab toward the RF side of the board. Clip on the heat sink. |
-| U1 | Antenna socket at the top right corner |
+### From the command line
 
-Solder **C1 to C4** and **U1** first. They are the only surface-mount parts. The pad under U1 does not need solder.
+`cli/antenna.py` needs Python 3 and nothing else. It works on Linux, Mac and Windows.
 
-## Test before connecting a radio
+```
+python3 cli/antenna.py status      # show what is selected
+python3 cli/antenna.py 2           # select antenna 2
+python3 cli/antenna.py off         # disconnect every antenna
+```
 
-1. **Shack end:** apply 12 V to J3. Measure 12 V on the center of J1 and **0 V on the center of J2**. If J2 has any steady voltage, stop.
-2. **Switch end:** with no coax connected, apply 12 V to J3. The green light should come on. Measure 3.3 V between the right pin of U2 and ground.
-3. Connect the two ends with the coax and check that the green light comes on.
-4. Transmit 10 W into a dummy load for a minute, then turn everything off and feel L1. Work up to 100 W in steps. L1 should be warm at most.
+It asks for your control key. To save typing it each time:
 
-## Programming
+```
+export ANTENNA_KEY='your-control-key'
+```
 
-Connect a USB cable to J4. **USB does not power the board,** so apply 12 V to J3 as well, with the coax disconnected. If the computer does not find it, hold BOOT, tap RESET, then release BOOT.
+If the name does not work on your network, use the address your router gave the switch:
 
-| Function | ESP32-C3 pin | Notes |
-|---|---|---|
-| Antenna 1 | IO4 | High selects the antenna |
-| Antenna 2 | IO5 | |
-| Antenna 3 | IO6 | |
-| Antenna 4 | IO7 | |
-| Antenna 5 | IO10 | |
-| Antenna 6 | IO3 | |
-| WiFi light | IO1 | High turns it on |
-| Supply voltage | IO0 | Reads supply x 0.153 |
+```
+python3 cli/antenna.py --host 192.168.1.50 status
+```
 
-Every relay stays off until the firmware turns it on. Firmware must turn all outputs off, wait 50 ms, then turn one on.
+The same thing with `curl`, for your own scripts:
+
+```
+curl http://antenna-switch.local/api/status
+curl -X POST -H "X-Key: your-control-key" "http://antenna-switch.local/api/select?antenna=2"
+```
+
+Use `antenna=0` for off. The reply looks like this:
+
+```
+{"antenna":2,"antennas":3,"volts":13.4,"wifi_dbm":-61,"uptime_s":3605,"version":"1.0"}
+```
+
+### How it behaves
+
+- **Only one antenna at a time.** It opens every relay, waits 50 ms, then closes the new one.
+- **Everything is off after a power cut or restart.** Select your antenna again.
+- **If WiFi drops, the selected antenna stays connected.** If you cannot reconnect, turn the 12 V off and on in the shack.
+- **It will not select an antenna below 9.5 V,** because the relays may not close properly.
+- **One radio only.** It does not support the two-radio arrangement in the users manual.
+- **Keep it on your home network.** The key is sent without encryption, so do not make the switch reachable from the internet.
 
 ## Files
 
@@ -111,6 +120,11 @@ Every relay stays off until the firmware turns it on. Firmware must turn all out
 |---|---|
 | `hardware/wireless-remote.kicad_pro` | Open this in KiCad 9 or newer |
 | `schematic.pdf` | The circuit |
+| `firmware/bin/wireless-remote-full.bin` | Ready-made firmware for programming over USB |
+| `firmware/bin/wireless-remote-update.bin` | The same firmware, for updating over WiFi |
+| `firmware/wireless-remote/` | Firmware source, for the Arduino IDE |
+| `firmware/test/` | Test of the relay logic, runs on a PC |
+| `cli/antenna.py` | Command line control |
 | `hardware/wireless-remote.pretty/` | Custom part outlines |
 
-Licensed under [CC BY-SA 4.0](../LICENSE).
+Licensed under [CC BY-SA 4.0](../LICENSE). The ready-made firmware also contains Espressif's [Arduino core](https://github.com/espressif/arduino-esp32) 4.0.0, under its own open-source licenses.
