@@ -6,9 +6,9 @@ For more antennas, see [Bigger switches](#bigger-switches).
 | Order | From | File | About |
 |---|---|---|---|
 | Bare boards (set of 3) | OSH Park | `hardware/ant-sw.kicad_pcb` | $56 |
-| Parts for one board | Mouser **or** DigiKey, not both | `orders/mouser-bom.csv` or `orders/digikey-bom.csv` | $67 at Mouser |
+| Parts for one board | Mouser **or** DigiKey, not both | `orders/mouser-bom.csv` or `orders/digikey-bom.csv` | $67 at Mouser, $72 at DigiKey |
 
-Prices are from December 2026, before shipping and tax.
+Prices are estimates from December 2026, before shipping and tax. The DigiKey prices are less certain, so go by your cart. [See the price of each part](#what-the-parts-cost).
 
 Order the parts first, or at least load the cart. If something is out of stock, you want to know before you buy boards.
 
@@ -59,7 +59,23 @@ You should have **8 lines and 32 pieces**:
 | 3 | Red 5 mm LED | D1-D3 (back side) | 604-WP7113ID | 754-1264-ND |
 | 3 | 1.2 k resistor, 1/4 W | R1-R3 | 603-CFR-25JB-52-1K2 | 1.2KQBK-ND |
 
-**Relay out of stock?** Buy the Omron **G2RL-1-E DC12**. It has the same pins and rating. Don't use the relay names in the original KiCad files (AZ850, FTR-F1CA). They are not the 16 A relay the designer fitted.
+### What the parts cost
+
+| Part | Qty | Mouser each | Mouser total | DigiKey each | DigiKey total |
+|---|---:|---:|---:|---:|---:|
+| Relay | 6 | $5.75 | $34.50 | $6.68 | $40.08 |
+| SO-239 jack | 4 | $6.40 | $25.60 | $6.40 | $25.60 |
+| Screw terminal | 2 | $0.72 | $1.44 | $0.72 | $1.44 |
+| Varistor | 4 | $0.22 | $0.88 | $0.23 | $0.92 |
+| Capacitor | 4 | $0.46 | $1.84 | $0.35 | $1.40 |
+| Diode | 6 | $0.24 | $1.44 | $0.24 | $1.44 |
+| LED | 3 | $0.21 | $0.63 | $0.21 | $0.63 |
+| Resistor | 3 | $0.10 | $0.30 | $0.10 | $0.30 |
+| **Total** | **32** | | **$66.63** | | **$71.81** |
+
+### If the relay is out of stock
+
+Buy the Omron **G2RL-1-E DC12**. It has the same pins and rating. Don't use the relay names in the original KiCad files (AZ850, FTR-F1CA). They are not the 16 A relay the designer fitted.
 
 ## 3. Other things you need
 
