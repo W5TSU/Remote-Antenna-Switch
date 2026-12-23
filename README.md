@@ -23,6 +23,8 @@ A 12 V relay board that connects one of three antennas to a radio. Boards can be
 | `orders/digikey-bom.csv` | Parts to upload to DigiKey |
 | `orders/oshpark-gerbers.zip` | Backup if the KiCad upload fails |
 | `docs/build_manual.py` | Redraws the diagrams and rebuilds the PDF |
+| `assets/w5tsu-logo-black.svg`, `-white.svg` | The W5TSU logo in black and white, any size |
+| `assets/make_logo.py`, `add_logo.py` | Draws the logo, and puts it on both boards |
 | `kicad/` | The designer's original KiCad files, for reference. **Do not order this board.** It has the hole problems listed below. |
 | `hardware/original/` | The designer's unmodified files, including the schematic PDF |
 
@@ -34,6 +36,7 @@ This is based on rev 0.5 of the Modular Antenna Switch by OK1HRA. The circuit is
 - Four of those holes were drilled twice in the same place. The duplicates are gone.
 - Four control terminal pads were trimmed back from the two RJ12 mounting holes. Before, each hole cut through two different signals and could have shorted them.
 - The ground copper was refilled with KiCad 9.
+- The W5TSU call sign and logo are printed on both sides. To make room, the open hardware mark on the top side is smaller and moved left. The RemoteQTH marks are still there.
 
 This version has not been built and tested yet.
 
