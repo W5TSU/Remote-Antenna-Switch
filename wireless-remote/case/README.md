@@ -86,6 +86,38 @@ Either way, start at 10 W and watch for the WiFi dropping out while you transmit
 
 **Ground it:** connect a wire from one of the jack screws to your station ground.
 
+## Use a ready-made metal box instead
+
+For 3 antennas, the boards fit a **Bud AN-1323-A**: cast aluminum with a gasket, rated NEMA 4X for outdoor use. It is 10.2 x 6.3 x 3.6 inches outside and 250 x 151 x 86 mm inside. It cost about $45 in December 2026, and [DigiKey](https://www.digikey.com/en/products/detail/bud-industries/AN-1323-A/5804551), [TestEquity](https://www.testequity.com/product/10012354-AN-1323-A) and [Newark](https://www.newark.com/bud-industries/an-1323-a/enclosure-wall-aluminium-natural/dp/72Y0573) list it. Some store pages show a wrong, smaller size, so check that yours says 10.24 x 6.30 x 3.56 inches.
+
+![Drilling template for the lid of the Bud AN-1323-A](images/bud-template.png)
+
+| File | Use |
+|---|---|
+| [`bud-an-1323-a-template.pdf`](bud-an-1323-a-template.pdf) | Full-size paper template, with drill sizes and a table of hole positions |
+| `bud-an-1323-a-template.dxf` | The same holes, for a machine shop or CNC. The view is the outside of the lid. |
+
+**Everything mounts on the lid,** and the box hangs with the lid facing down.
+
+1. Print page 1 at **100%** and measure both rulers on it.
+2. **Lay the boards in the real box before you drill.** Bud does not publish the size of the corner posts. There is about 15 mm to spare along the long sides and more at the ends.
+3. Tape the template to the **outside** of the lid, and drill as described on page 2.
+4. Assemble it like the printed case, with these differences:
+   - There are no printed posts. Use an M3 x 25 mm screw from outside, a 12 mm **metal** spacer and a nut at every black hole.
+   - Put sealant under every screw head, jack and light. Drilling ends the box's waterproof rating.
+   - Use the two holes marked **ground** for the shields of the short coax.
+
+| Hardware | Quantity |
+|---|---:|
+| M3 x 12 mm screws | 9 |
+| M3 x 25 mm screws | 12, or 16 with the optional supports |
+| 12 mm metal spacers | 12, or 16 |
+| M3 nuts | 21, or 25 |
+
+The box has no mast mount. Bolt an aluminum bracket to its body, and seal the bolts.
+
+For 6 antennas, the boards fit a Hammond **1590Z231** (about $159). There is no template for it yet. The 6 antenna metal base DXF has the right hole positions.
+
 ## Change the design
 
 Open `case.scad` in OpenSCAD and change the values at the top. Common ones:
