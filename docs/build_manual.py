@@ -549,75 +549,99 @@ def fig_wr_wiring():
     save(s, "../../wireless-remote/images/wiring.png")
 
 
-# ---- Drilling template for the lid of a Bud AN-1323-A box, 3 antennas ----
-def bud_holes():
-    """Every hole as (kind, x, y, diameter, label), in mm from the center of the lid, seen from OUTSIDE.
-
-    Uses the same board positions as wireless-remote/case/case.scad: x right and y up seen from inside,
-    then flipped to the outside view and turned so the long side of the lid runs left to right.
-    """
-    cx, cy = 29.5, -3.5                                   # middle of the boards goes to the middle of the lid
-    out = lambda x, y: (y - cy, x - cx)                   # x along the long side, y up
-    sw = lambda p: out(p[0], -p[1]); rem = lambda x, y: out(-30 + x, -8 - y)
-    H = []
-    for i, (a, s) in enumerate(zip(ANT, SCREWS[1:])):
-        H.append(("jack", *sw(a), 16, f"ANT {i + 1}"))
-        for q in range(4):
-            dx, dy = s[0] - a[0], s[1] - a[1]
-            for _ in range(q): dx, dy = -dy, dx
-            H.append(("long" if q == 0 else "short", *sw((a[0] + dx, a[1] + dy)), 3.4, ""))
-    for lo, sh in LEDS.values(): H.append(("led", *sw(((lo[0] + sh[0]) / 2, (lo[1] + sh[1]) / 2)), 5.2, ""))
-    H.append(("jack", *rem(15, 14), 16, "COAX"))
-    for x in (5.88, 24.12):
-        for y in (4.88, 23.12): H.append(("long", *rem(x, y), 3.4, ""))
-    H += [("long", *sw((9.12, -9.12)), 3.4, "TRX ground"), ("long", *sw((69.28, -40)), 3.4, ""), ("long", *rem(47.88, 23.12), 3.4, "RF OUT ground"), ("long", *rem(4.5, 75.4), 3.4, ""), ("long", *rem(95.4, 75.4), 3.4, "")]
-    H += [("optional", *p, 3.4, "") for p in (sw((33.81, -72.5)), rem(47.88, 4.88), rem(66.12, 4.88), rem(66.12, 23.12))]
-    H += [("wifi", *out(79, -73), 6.5, "WiFi"), ("drain", *out(-20, -105), 3, "drain")]
-    return H
-
-
-BUD_LID, BUD_IN = (260.1, 160.0), (249.9, 150.6)          # outside and inside size, from Bud's data
-KIND = {"jack": ("#c62828", "Jack body", "16 mm (5/8 in)"), "short": ("#1565c0", "Jack screw, 12 mm long", "3.4 mm (9/64 in)"), "long": ("#1b1f24", "Jack or board screw, 25 mm long, with a metal spacer", "3.4 mm (9/64 in)"),
+# ---- Drilling templates for the lids of ready-made metal boxes ----
+KIND = {"jack": ("#c62828", "Jack body", "16 mm (5/8 in)"), "short": ("#1565c0", "Jack screw, 12 mm long", "3.4 mm (9/64 in)"), "long": ("#1b1f24", "Jack or board screw, 25 mm long, with metal spacer", "3.4 mm (9/64 in)"),
         "optional": ("#90a4ae", "Extra board support, optional", "3.4 mm (9/64 in)"), "led": ("#d35400", "Antenna light", "5.2 mm (13/64 in)"), "wifi": ("#2e7d32", "WiFi antenna", "6.5 mm (17/64 in)"), "drain": ("#6a1b9a", "Drain and vent", "3 mm (1/8 in)")}
+# turns: quarter turns of each switch board around TRX. remote: its top left corner. center: the point that goes at
+# the middle of the lid. All seen from inside, x right and y up, with TRX at 0,0, as in wireless-remote/case/case.scad.
+BUD = dict(name="Bud AN-1323-A", file="bud-an-1323-a-template", antennas=3, turns=[0], remote=(-30, -8), center=(29.5, -3.5), wifi=(79, -73), drain=(-20, -105), lid=(260.1, 160.0),
+           inside=[(124.95, 75.3), (-124.95, 75.3), (-124.95, -75.3), (124.95, -75.3)], letter_legend=True)
+HAMMOND = dict(name="Hammond 1590Z231", file="hammond-1590z231-template", antennas=6, turns=[3, 0], remote=(-57, -8), center=(0, 9), wifi=(66, -50), drain=(66, -89), lid=(230.0, 200.0),
+               inside=[(78, 92.87), (78, 77.5), (108, 77.5), (108, -77.5), (78, -77.5), (78, -92.87), (-78, -92.87), (-78, -77.5), (-108, -77.5), (-108, 77.5), (-78, 77.5), (-78, 92.87)], letter_legend=False)
 
 
-def bud_template():
-    H = bud_holes(); W, Ht = 279.4, 215.9; ox, oy = W / 2, 14 + BUD_LID[1] / 2; f = lambda v: f"{v:.3f}"; g = []
-    P = lambda x, y: (ox + x, oy - y)
-    def rect(w, h, r, extra): g.append(f'<rect x="{f(ox - w / 2)}" y="{f(oy - h / 2)}" width="{w}" height="{h}" rx="{r}" fill="none" {extra}/>')
-    rect(*BUD_LID, 6, 'stroke="#1b1f24" stroke-width=".35"'); rect(*BUD_IN, 6, 'stroke="#90a4ae" stroke-width=".25" stroke-dasharray="3 2"')
-    pts = [P(-y + 3.5, x - 29.5) for x, y in EDGE]; rem = [P(-(8 + b) + 3.5, -30 + a - 29.5) for a, b in ((0, 0), (100, 0), (100, 80), (0, 80))]
-    for q in (pts, rem): g.append(f'<polygon points="{" ".join(f(a) + "," + f(b) for a, b in q)}" fill="#f1f4f6" stroke="#b0bec5" stroke-width=".25"/>')
+def box_holes(B):
+    """Every hole as (kind, x, y, diameter, label), in mm from the center of the lid, seen from OUTSIDE with the long side left to right."""
+    cx, cy = B["center"]; rx, ry = B["remote"]
+    out = lambda x, y: (y - cy, x - cx)
+    rem = lambda x, y: out(rx + x, ry - y); H = []
+    for n, k in enumerate(B["turns"]):
+        sw = lambda p: (lambda q: out(q[0], -q[1]))(rot(p, k))
+        for i, (a, s) in enumerate(zip(ANT, SCREWS[1:])):
+            H.append(("jack", *sw(a), 16, f"ANT {3 * n + i + 1}"))
+            for q in range(4):
+                dx, dy = s[0] - a[0], s[1] - a[1]
+                for _ in range(q): dx, dy = -dy, dx
+                H.append(("long" if q == 0 else "short", *sw((a[0] + dx, a[1] + dy)), 3.4, ""))
+        for lo, sh in LEDS.values(): H.append(("led", *sw(((lo[0] + sh[0]) / 2, (lo[1] + sh[1]) / 2)), 5.2, ""))
+        H += [("long", *sw((9.12, -9.12)), 3.4, "TRX ground" if k == 0 else ""), ("long", *sw((69.28, -40)), 3.4, ""), ("optional", *sw((33.81, -72.5)), 3.4, "")]
+    H.append(("jack", *rem(15, 14), 16, "COAX"))
+    H += [("long", *rem(x, y), 3.4, "") for x, y in ((5.88, 4.88), (5.88, 23.12), (24.12, 4.88), (24.12, 23.12), (4.5, 75.4), (95.4, 75.4))]
+    H += [("long", *rem(47.88, 23.12), 3.4, "RF OUT ground")] + [("optional", *rem(x, y), 3.4, "") for x, y in ((47.88, 4.88), (66.12, 4.88), (66.12, 23.12))]
+    return H + [("wifi", *out(*B["wifi"]), 6.5, "WiFi"), ("drain", *out(*B["drain"]), 3, "drain")]
+
+
+def box_template(B):
+    H = box_holes(B); W, Ht = 279.4, 215.9; LW, LH = B["lid"]; big = not B["letter_legend"]; ox, oy = W / 2, Ht / 2 if big else 14 + LH / 2; f = lambda v: f"{v:.3f}"; g = []
+    P = lambda x, y: (ox + x, oy - y); cx, cy = B["center"]; rx, ry = B["remote"]
+    poly = lambda q, e: g.append(f'<polygon points="{" ".join(f(a) + "," + f(b) for a, b in (P(*p) for p in q))}" {e}/>')
     T = lambda x, y, t, s=3, c="#1b1f24", a="middle", w=400: g.append(f'<text x="{f(x)}" y="{f(y)}" font-size="{s}" fill="{c}" text-anchor="{a}" font-weight="{w}">{html.escape(t)}</text>')
-    T(*P(43, -34.5), "Switch board behind here", 3, "#90a4ae"); T(*P(-58, 12), "Wireless Remote behind here", 3, "#90a4ae")
-    for x1, y1, x2, y2 in ((0, 80, 0, 72), (0, -80, 0, -72), (-130, 0, -122, 0), (130, 0, 122, 0)): a, b = P(x1, y1), P(x2, y2); g.append(f'<line x1="{f(a[0])}" y1="{f(a[1])}" x2="{f(b[0])}" y2="{f(b[1])}" stroke="#1b1f24" stroke-width=".3"/>')
+    g.append(f'<rect x="{f(ox - LW / 2)}" y="{f(oy - LH / 2)}" width="{LW}" height="{LH}" rx="{10 if big else 6}" fill="none" stroke="#1b1f24" stroke-width=".35"/>')
+    shade = 'fill="#f1f4f6" stroke="#b0bec5" stroke-width=".25"'
+    for k in B["turns"]: poly([(-y - cy, x - cx) for x, y in (rot(p, k) for p in EDGE)], shade)
+    poly([(ry - b - cy, rx + a - cx) for a, b in ((0, 0), (100, 0), (100, 80), (0, 80))], shade)
+    poly(B["inside"], 'fill="none" stroke="#90a4ae" stroke-width=".25" stroke-dasharray="3 2"')
+    hx, hy = LW / 2, LH / 2
+    for x1, y1, x2, y2 in ((0, hy, 0, hy - 8), (0, -hy, 0, -hy + 8), (-hx, 0, -hx + 8, 0), (hx, 0, hx - 8, 0)): a, b = P(x1, y1), P(x2, y2); g.append(f'<line x1="{f(a[0])}" y1="{f(a[1])}" x2="{f(b[0])}" y2="{f(b[1])}" stroke="#1b1f24" stroke-width=".3"/>')
+    if big:
+        for sx in (-1, 1):
+            for sy in (-1, 1): X, Y = P(sx * 105, sy * 90); g.append(f'<circle cx="{f(X)}" cy="{f(Y)}" r="4" fill="none" stroke="#90a4ae" stroke-width=".25"/>')
+        T(*P(-66, 24), "Wireless Remote behind here", 3, "#90a4ae")
+    else: T(*P(43, -34.5), "Switch board behind here", 3, "#90a4ae"); T(*P(-58, 12), "Wireless Remote behind here", 3, "#90a4ae")
     for k, x, y, d, lab in H:
         c = KIND[k][0]; X, Y = P(x, y); e = d / 2 + 1.6
         g.append(f'<circle cx="{f(X)}" cy="{f(Y)}" r="{f(d / 2)}" fill="#fff" stroke="{c}" stroke-width=".3"' + (' stroke-dasharray="1 .7"' if k == "optional" else "") + f'/><path d="M{f(X - e)} {f(Y)}H{f(X + e)}M{f(X)} {f(Y - e)}V{f(Y + e)}" stroke="{c}" stroke-width=".18"/>')
         if k == "jack": T(X, Y - 2.2, lab, 3.4, c, "middle", 700)
-        elif k == "wifi": T(X, Y - 6.5, "WiFi", 3.2, c, "middle", 700)
+        elif k == "wifi": T(X, Y + (7.6 if big else -6.5), "WiFi", 3.2, c, "middle", 700)
         elif lab: T(X, Y + (6.2 if k != "drain" else 5.4), lab, 2.6, c)
-    T(ox, 8.5, "Bud AN-1323-A lid: 3 antennas. OUTSIDE of the lid, full size", 5, "#1b1f24", "middle", 700)
-    y = 14 + BUD_LID[1] + 7; T(ox - 130, y, "Print at 100% (Actual size). Check these before you drill:", 3.4, "#c62828", "start", 700)
-    for L, n, yy in ((100, "100 mm", y + 6), (101.6, "4 inches", y + 14)):
-        g.append(f'<path d="M{f(ox - 130)} {f(yy)}h{L}m0 -2v4M{f(ox - 130)} {f(yy - 2)}v4" stroke="#1b1f24" stroke-width=".3" fill="none"/>'); T(ox - 130 + L + 2, yy + 1.1, n, 3, "#1b1f24", "start")
-    for i, (k, (c, name, size)) in enumerate(KIND.items()):
-        X, Y = ox + 4, y - 1 + i * 4.3; g.append(f'<circle cx="{f(X)}" cy="{f(Y)}" r="1.5" fill="#fff" stroke="{c}" stroke-width=".5"/>'); T(X + 4, Y + 1.1, f"{sum(h[0] == k for h in H)} x {size}", 3, "#1b1f24", "start", 700); T(X + 42, Y + 1.1, name, 3, "#1b1f24", "start")
+    title = f"{B['name']} lid: {B['antennas']} antennas"
+    def ruler(X, Y, L, n): g.append(f'<path d="M{f(X)} {f(Y)}h{L}m0 -2v4M{f(X)} {f(Y - 2)}v4" stroke="#1b1f24" stroke-width=".3" fill="none"/>'); T(X + L + 2, Y + 1.1, n, 3, "#1b1f24", "start")
+    def legend(X, Y, step, size, full):
+        for i, (k, (c, name, dia)) in enumerate(KIND.items()):
+            y = Y + i * step; g.append(f'<circle cx="{f(X)}" cy="{f(y)}" r="1.5" fill="#fff" stroke="{c}" stroke-width=".5"/>'); T(X + 4, y + 1.1, f"{sum(h[0] == k for h in H)} x {dia}", size, "#1b1f24", "start", 700); T(X + (42 if full else 36), y + 1.1, name if full else {"jack": "jack", "short": "short screw", "long": "long screw", "optional": "optional", "led": "light", "wifi": "WiFi", "drain": "drain"}[k], size, "#1b1f24", "start")
+    if big:
+        X, Y = P(-75, 87.5); T(X, Y, title, 4.4, "#1b1f24", "start", 700); T(X, Y + 5.5, "OUTSIDE of the lid, full size", 4, "#1b1f24", "start", 700); T(X, Y + 11, "Print at 100%, then check both rulers", 3.2, "#c62828", "start", 700)
+        X, Y = P(-104, 51); ruler(X, Y, 80, "80 mm")
+        X, Y = P(94, 50); g.append(f'<path d="M{f(X)} {f(Y)}v100m-2 0h4M{f(X - 2)} {f(Y)}h4" stroke="#1b1f24" stroke-width=".3" fill="none"/>'); T(X, Y - 2.5, "100 mm", 3)
+        X, Y = P(-73, -61); legend(X, Y, 4.2, 2.8, False)
+        X, Y = P(-98, -68); T(X - 8, Y, "Ground post", 2.6, "#90a4ae", "start"); T(X - 8, Y + 3.4, "inside here", 2.6, "#90a4ae", "start")
+    else:
+        T(ox, 8.5, title + ". OUTSIDE of the lid, full size", 5, "#1b1f24", "middle", 700); y = 14 + LH + 7; T(ox - 130, y, "Print at 100% (Actual size). Check these before you drill:", 3.4, "#c62828", "start", 700)
+        ruler(ox - 130, y + 6, 100, "100 mm"); ruler(ox - 130, y + 14, 101.6, "4 inches"); legend(ox + 4, y - 1, 4.3, 3, True)
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{Ht}mm" viewBox="0 0 {W} {Ht}" font-family="{FONT}">{"".join(g)}</svg>'
-    rows = "".join(f"<tr><td>{KIND[k][1]}{(' (' + l + ')') if l else ''}</td><td>{KIND[k][2]}</td><td>{x:.1f}</td><td>{y:.1f}</td></tr>" for k, x, y, d, l in sorted(H, key=lambda h: (list(KIND).index(h[0]), h[1])))
-    page2 = f"""<div class="p2"><h2>How to use the template</h2><ol><li>Print page 1 at <b>100%</b> on letter or A4 paper. Measure both rulers.</li><li><b>Lay the two boards inside the box first.</b> Check that nothing hits the corner posts or the lid seal.</li><li>Cut out the template and line it up with the edges and center marks of the lid. Tape it to the <b>outside</b>.</li>
+    short = {"long": "25 mm screw and spacer", "short": "12 mm jack screw", "optional": "Optional support"}   # a table wider than the page would shrink page 1
+    row = lambda h: f"<tr><td>{short.get(h[0], KIND[h[0]][1])}{(' (' + h[4] + ')') if h[4] and h[0] not in ('wifi', 'drain') else ''}</td><td>{KIND[h[0]][2]}</td><td>{h[1]:.1f}</td><td>{h[2]:.1f}</td></tr>"
+    S = sorted(H, key=lambda h: (list(KIND).index(h[0]), h[1])); half = (len(S) + 1) // 2 if big else len(S); head = "<tr><th>Hole</th><th>Size</th><th>Right (+) or left (&minus;)</th><th>Up (+) or down (&minus;)</th></tr>"
+    tables = "".join(f"<table>{head}{''.join(map(row, part))}</table>" for part in (S[:half], S[half:]) if part)
+    first = "Print page 1 at <b>100%</b> on letter paper. Measure both rulers." if big else "Print page 1 at <b>100%</b> on letter or A4 paper. Measure both rulers."
+    extra = "<li><b>Turn the lid the right way.</b> Inside one corner is a small post for a ground screw. From outside, it must be at the <b>lower left</b>, as marked.</li>" if big else ""
+    page2 = f"""<div class="p2"><h2>How to use the template</h2><ol><li>{first}</li><li><b>Lay the boards inside the box first.</b> Check that nothing hits the corner posts or the lid seal.</li>{extra}<li>Cut out the template and line it up with the edges and center marks of the lid. Tape it to the <b>outside</b>.</li>
 <li>Mark every center with a punch. Take the lid off and clamp it over scrap wood.</li><li>Drill every hole at 3 mm first, then open each to size. Use a step drill for the 16 mm holes.</li><li>Remove all burrs and chips. Scrape any paint off around the jacks, so they touch bare metal.</li></ol>
-<p>Distances are in mm from the center of the lid, seen from outside, with the long side left to right.</p><table><tr><th>Hole</th><th>Size</th><th>Right (+) or left (&minus;)</th><th>Up (+) or down (&minus;)</th></tr>{rows}</table></div>"""
-    css = f"@page{{size:{W}mm {Ht}mm;margin:0}}body{{margin:0;font-family:{FONT}}}svg{{display:block;break-after:page}}.p2{{padding:10mm 14mm;font-size:8.4pt;line-height:1.3}}h2{{margin:0 0 2mm;font-size:14pt}}ol{{margin:0 0 2mm;padding-left:5mm}}p{{margin:0 0 2mm}}table{{border-collapse:collapse;columns:2;font-size:7.4pt}}td,th{{border:1px solid #b8c0c8;padding:.35mm 2mm;text-align:left}}"
+<p>Distances are in mm from the center of the lid, seen from outside, with the long side left to right.</p><div class="t">{tables}</div></div>"""
+    css = f"@page{{size:{W}mm {Ht}mm;margin:0}}body{{margin:0;font-family:{FONT}}}svg{{display:block;break-after:page}}.p2{{box-sizing:border-box;width:{W}mm;overflow:hidden;padding:10mm 12mm;font-size:8.4pt;line-height:1.3}}h2{{margin:0 0 2mm;font-size:14pt}}ol{{margin:0 0 2mm;padding-left:5mm}}p{{margin:0 0 2mm}}.t{{display:flex;gap:6mm;align-items:flex-start}}table{{border-collapse:collapse;font-size:{6.6 if big else 7.4}pt}}td,th{{border:1px solid #b8c0c8;padding:.35mm {1.3 if big else 2}mm;text-align:left;white-space:nowrap}}"
     case = ROOT / "wireless-remote" / "case"
     with tempfile.TemporaryDirectory() as d:
-        p = Path(d) / "t.html"; p.write_text(f'<!doctype html><meta charset="utf-8"><title>Bud AN-1323-A drilling template</title><style>{css}</style>{svg}{page2}')
-        chrome("--no-pdf-header-footer", f"--print-to-pdf={case / 'bud-an-1323-a-template.pdf'}", p.as_uri())
+        p = Path(d) / "t.html"; p.write_text(f'<!doctype html><meta charset="utf-8"><title>{B["name"]} drilling template</title><style>{css}</style>{svg}{page2}')
+        chrome("--no-pdf-header-footer", f"--print-to-pdf={case / (B['file'] + '.pdf')}", p.as_uri())
     dxf = ["0", "SECTION", "2", "HEADER", "9", "$ACADVER", "1", "AC1009", "9", "$INSUNITS", "70", "4", "0", "ENDSEC", "0", "SECTION", "2", "ENTITIES"]
     for k, x, y, d, _ in H: dxf += ["0", "CIRCLE", "8", k.upper(), "10", f(x), "20", f(y), "30", "0", "40", f(d / 2)]
-    c = [(sx * BUD_LID[0] / 2, sy * BUD_LID[1] / 2) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    c = [(sx * hx, sy * hy) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     for a, b in zip(c, c[1:] + c[:1]): dxf += ["0", "LINE", "8", "LID_EDGE_REFERENCE", "10", f(a[0]), "20", f(a[1]), "30", "0", "11", f(b[0]), "21", f(b[1]), "31", "0"]
-    (case / "bud-an-1323-a-template.dxf").write_text("\n".join(dxf + ["0", "ENDSEC", "0", "EOF", ""]))
+    (case / (B["file"] + ".dxf")).write_text("\n".join(dxf + ["0", "ENDSEC", "0", "EOF", ""]))
+
+
+def bud_template(): box_template(BUD)
+def hammond_template(): box_template(HAMMOND)
 
 
 CSS = """@page{size:letter;margin:17mm 16mm 18mm}body{font:10.8pt/1.45 'Liberation Sans',Arial,sans-serif;color:#1b1f24}
@@ -660,7 +684,7 @@ def md_html(md, base=""):
 def main():
     if not CHROME: raise SystemExit("Google Chrome or Chromium is needed.")
     OUT.mkdir(parents=True, exist_ok=True); BUILD.mkdir(exist_ok=True)
-    for f in (fig_map, fig_mount, fig_hookup, fig_controller, fig_path, fig_join, fig_six, fig_two, fig_parts, fig_polarity, fig_place, fig_diodes, fig_leds, fig_wireless, fig_wr_switch, fig_wr_shack, fig_wr_polarity, fig_wr_choke, fig_wr_wiring, bud_template): f()
+    for f in (fig_map, fig_mount, fig_hookup, fig_controller, fig_path, fig_join, fig_six, fig_two, fig_parts, fig_polarity, fig_place, fig_diodes, fig_leds, fig_wireless, fig_wr_switch, fig_wr_shack, fig_wr_polarity, fig_wr_choke, fig_wr_wiring, bud_template, hammond_template): f()
     for base, title in (("", "Remote Antenna Switch Users Manual"), ("wireless-remote", "Wireless Remote Users Manual")):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "m.html"; p.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{title}</title><style>{CSS}</style>{md_html((ROOT / base / "MANUAL.md").read_text(), base)}</html>')

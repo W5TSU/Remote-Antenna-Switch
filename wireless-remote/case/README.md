@@ -88,35 +88,50 @@ Either way, start at 10 W and watch for the WiFi dropping out while you transmit
 
 ## Use a ready-made metal box instead
 
-For 3 antennas, the boards fit a **Bud AN-1323-A**: cast aluminum with a gasket, rated NEMA 4X for outdoor use. It is 10.2 x 6.3 x 3.6 inches outside and 250 x 151 x 86 mm inside. It cost about $45 in December 2026, and [DigiKey](https://www.digikey.com/en/products/detail/bud-industries/AN-1323-A/5804551), [TestEquity](https://www.testequity.com/product/10012354-AN-1323-A) and [Newark](https://www.newark.com/bud-industries/an-1323-a/enclosure-wall-aluminium-natural/dp/72Y0573) list it. Some store pages show a wrong, smaller size, so check that yours says 10.24 x 6.30 x 3.56 inches.
+Two outdoor boxes fit these boards. Both are cast aluminum with a gasket and rated NEMA 4X. Prices are from December 2026.
+
+| | 3 antennas | 6 antennas |
+|---|---|---|
+| Box | **Bud AN-1323-A** | **Hammond 1590Z231** |
+| Outside size | 10.24 x 6.30 x 3.56 in | 9.06 x 7.87 x 4.39 in |
+| About | $45 | $159 |
+| Where | [DigiKey](https://www.digikey.com/en/products/detail/bud-industries/AN-1323-A/5804551), [TestEquity](https://www.testequity.com/product/10012354-AN-1323-A), [Newark](https://www.newark.com/bud-industries/an-1323-a/enclosure-wall-aluminium-natural/dp/72Y0573) | [DigiKey](https://www.digikey.com/en/products/detail/hammond-manufacturing/1590Z231/409876), [Mouser](https://www.mouser.com/ProductDetail/Hammond-Manufacturing/1590Z231?qs=efUn273yAhcRNNMR7t1Tkw%3D%3D) |
+| Template to print | [`bud-an-1323-a-template.pdf`](bud-an-1323-a-template.pdf) | [`hammond-1590z231-template.pdf`](hammond-1590z231-template.pdf) |
+| For a machine shop | `bud-an-1323-a-template.dxf` | `hammond-1590z231-template.dxf` |
+
+Some store pages show a wrong, smaller size for the Bud box. Check the size before you order.
+
+**3 antennas, Bud AN-1323-A**
 
 ![Drilling template for the lid of the Bud AN-1323-A](images/bud-template.png)
 
-| File | Use |
-|---|---|
-| [`bud-an-1323-a-template.pdf`](bud-an-1323-a-template.pdf) | Full-size paper template, with drill sizes and a table of hole positions |
-| `bud-an-1323-a-template.dxf` | The same holes, for a machine shop or CNC. The view is the outside of the lid. |
+**6 antennas, Hammond 1590Z231**
+
+![Drilling template for the lid of the Hammond 1590Z231](images/hammond-template.png)
 
 **Everything mounts on the lid,** and the box hangs with the lid facing down.
 
-1. Print page 1 at **100%** and measure both rulers on it.
-2. **Lay the boards in the real box before you drill.** Bud does not publish the size of the corner posts. There is about 15 mm to spare along the long sides and more at the ends.
-3. Tape the template to the **outside** of the lid, and drill as described on page 2.
-4. Assemble it like the printed case, with these differences:
+1. Print page 1 at **100%** and measure both rulers on it. The 6 antenna template needs letter paper.
+2. **Lay the boards in the real box before you drill.** The dashed line on the template is the space inside.
+   - Hammond: from the maker's drawing. The corner posts are about 15 x 30 mm. The boards sit off center to leave about 9 mm for the control wires beside two of them.
+   - Bud: the corners are not in its published sizes. The layout clears posts as large as the Hammond's.
+3. **Hammond only:** turn the lid so the small ground post inside it is at the **lower left**, seen from outside.
+4. Tape the template to the **outside** of the lid, and drill as described on page 2.
+5. Assemble it like the printed case, with these differences:
    - There are no printed posts. Use an M3 x 25 mm screw from outside, a 12 mm **metal** spacer and a nut at every black hole.
    - Put sealant under every screw head, jack and light. Drilling ends the box's waterproof rating.
    - Use the two holes marked **ground** for the shields of the short coax.
+   - Use thin, flexible control wire, about 22 AWG. It bends sharply where it leaves the terminals.
 
-| Hardware | Quantity |
-|---|---:|
-| M3 x 12 mm screws | 9 |
-| M3 x 25 mm screws | 12, or 16 with the optional supports |
-| 12 mm metal spacers | 12, or 16 |
-| M3 nuts | 21, or 25 |
+| Hardware | 3 antennas | 6 antennas |
+|---|---:|---:|
+| M3 x 12 mm screws | 9 | 18 |
+| M3 x 25 mm screws | 12 | 17 |
+| 12 mm metal spacers | 12 | 17 |
+| M3 nuts | 21 | 35 |
+| More of each long screw, spacer and nut for the optional supports | 4 | 5 |
 
-The box has no mast mount. Bolt an aluminum bracket to its body, and seal the bolts.
-
-For 6 antennas, the boards fit a Hammond **1590Z231** (about $159). There is no template for it yet. The 6 antenna metal base DXF has the right hole positions.
+**Mounting:** the Hammond box has holes in its corners, outside the seal, for screwing it to a bracket. The Bud box may need holes for its bracket, so seal those bolts.
 
 ## Change the design
 
