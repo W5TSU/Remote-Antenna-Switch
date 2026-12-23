@@ -29,7 +29,7 @@ Check these before you solder them.
 |---|---|
 | D1, D2 | Band to the square pad marked **K** |
 | D3 (green), D4 (red) | Long lead to the **round** pad |
-| C7, C9 | Long lead to the **+** mark. The stripe is the minus side. |
+| C7, C9, C14 | Long lead to the **+** mark. The stripe is the minus side. |
 | U3 | Notch toward the LEDs |
 | U2 | Metal tab toward the coax jacks |
 | U1 | Antenna socket at the top right |
@@ -40,7 +40,7 @@ All other parts go either way around, except connectors, where the wire openings
 
 Make one for each board.
 
-![Winding the choke: 16 turns, starting at the top pad and ending at the right pad](images/choke.png)
+![Winding the choke: 16 turns, starting at the top pad and ending at the left pad](images/choke.png)
 
 1. Cut 24 inches of 24 AWG enameled wire.
 2. Leave 2 inches free, then wind **16 turns** on the FT-82-43 core. Each time the wire passes through the hole counts as one turn.
@@ -56,7 +56,7 @@ Make one for each board.
 2. Solder **R1** (100 k, the larger size: brown, black, yellow, gold).
 3. Solder **D2**. The band goes to **K**.
 4. Solder **C5, C6** (marked 104), **F1**, **J3** and **L2**.
-5. Solder **L1**. The two ends go to the pads above and to the right of the ring. Hold the core with the **nylon** screw and washers. A metal screw would act as another turn.
+5. Solder **L1**. The two ends go to the pads above and to the left of the ring. Hold the core with the **nylon** screw and washers. A metal screw would act as another turn.
 6. Clip every lead on the back to 2 mm or less.
 
 Leave everything else empty.
@@ -97,7 +97,7 @@ Follow the numbers in the picture.
 4. **Small capacitors.** **C12** is 1 uF, marked 105. The others are 100 nF, marked 104.
 5. **U3, SW1, SW2 and F1.** U3's notch goes toward the LEDs.
 6. **J3, J4, J5 and J6.** J5 and J6 are each made from **two** 3-way terminals side by side.
-7. **C7, C9, L2 and U2.** Clip the heat sink onto U2 so that it touches nothing else.
+7. **C7, C9, C14, L2 and U2.** C9 and C14 are the same part. Clip the heat sink onto U2 so that it touches nothing else.
 8. **L1,** as on the shack end.
 9. **D3 (green) and D4 (red).** Long lead to the round pad.
 
@@ -178,7 +178,7 @@ Turn off the 12 V and unplug USB.
 
 1. Remove any rotary switch or other controller from the switch board.
 2. Wire **J5** to the switch board's terminals: **+** to **+**, **3** to **3**, **2** to **2**, **1** to **1** and **−** to **−**.
-3. Join **RF OUT** to the switch's **TRX** with short RG-142 coax. The center wire goes to RF OUT and to the bare TRX copper. The shield goes to ground at a jack screw on each board, with a ring terminal.
+3. Join **RF OUT** to the switch's **TRX** with short RG-142 coax, about 3 inches long. The center wire goes to RF OUT and to the bare TRX copper. The shield goes to ground at a jack screw on each board, with a ring terminal.
 
 With both boards in one box, you can leave out the RF OUT jack here and the TRX jack on the switch board. For six antennas, see [Six antennas](MANUAL.md#six-antennas) in the users manual.
 

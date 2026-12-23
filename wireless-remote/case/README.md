@@ -67,7 +67,9 @@ Use stainless screws outdoors.
 
 ## Put it on the mast
 
-![The case on a mast, seen from below](images/3-antenna-on-mast.png)
+![The 3 antenna case on a mast, seen from below](images/3-antenna-on-mast.png)
+
+![The 6 antenna case from below, with the COAX jack centered](images/6-antenna-on-mast.png)
 
 Pass two hose clamps through the slots in the ridge and around the mast. **The jacks must point down.**
 

@@ -51,7 +51,7 @@ Do this once, inside the switch box, with the power off.
 | **RF OUT**, center | Bare **TRX** copper at the corner |
 | Ground at an RF OUT jack screw | Ground at the nearest jack screw |
 
-- Keep the coax short, and keep its bare ends as short as you can. Use a ring terminal under the screw for each shield.
+- Keep the coax short, about 3 inches, and keep its bare ends as short as you can. Use a ring terminal under the screw for each shield.
 - With both boards in one box, this coax replaces two jacks. You can leave out **RF OUT** on the remote and **TRX** on the switch board.
 - **Remove any rotary switch or other controller.** If two controls are connected at once, they could join two antennas together.
 - The switch board needs no 12 V supply of its own.

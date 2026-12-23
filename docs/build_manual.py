@@ -429,16 +429,16 @@ def fig_wireless():
 
 
 # ---- Wireless Remote build guide. Part outlines in mm, from wireless-remote/hardware ----
-WR = {"R13": (71.6, 9.7, 81.9, 12.3), "R7": (76.4, 43.8, 79.0, 54.0), "R11": (60.5, 53.7, 70.7, 56.3), "R3": (71.6, 2.7, 81.9, 5.3), "D1": (45.5, 52.6, 55.7, 55.4), "D4": (93.9, 63.2, 99.4, 69.2),
-      "C8": (41.2, 31.0, 43.8, 36.0), "C3": (33.2, 14.6, 37.8, 17.9), "R15": (71.6, 16.7, 81.9, 19.3), "D2": (10.0, 59.7, 22.8, 63.3), "C11": (70.2, 29.0, 72.8, 34.0), "C9": (58.8, 32.0, 63.8, 37.0),
-      "C12": (74.9, 39.1, 80.1, 41.7), "C2": (33.2, 10.1, 37.8, 13.4), "J6": (57.0, 70.2, 87.1, 79.3), "SW2": (91.1, 55.6, 97.2, 61.7), "L1": (2.5, 30.5, 27.5, 55.5), "J5": (25.0, 70.2, 55.0, 79.3),
-      "SW1": (91.1, 46.4, 97.2, 52.5), "R4": (60.5, 43.2, 70.7, 45.8), "R5": (60.5, 46.7, 70.7, 49.3), "R14": (60.5, 50.2, 70.7, 52.8), "F1": (54.9, 40.3, 58.1, 50.8), "C13": (71.6, 13.2, 76.7, 15.8),
-      "R8": (79.6, 43.8, 82.2, 54.0), "D3": (87.4, 63.2, 92.9, 69.2), "R10": (86.0, 43.8, 88.6, 54.0), "U3": (65.7, 59.1, 86.1, 65.5), "C4": (33.2, 19.1, 37.8, 22.4), "C5": (32.7, 43.0, 35.3, 48.0),
-      "C10": (64.7, 31.0, 67.3, 36.0), "J3": (10.0, 70.2, 20.0, 79.3), "C1": (33.2, 5.6, 37.8, 8.9), "R6": (73.2, 43.8, 75.8, 54.0), "R1": (26.0, 27.0, 38.8, 30.2), "C7": (32.2, 55.0, 42.3, 65.0),
-      "C6": (37.2, 43.0, 39.8, 48.0), "U2": (45.0, 30.8, 55.1, 35.3), "U1": (77.9, 21.5, 96.1, 36.0), "R9": (82.8, 43.8, 85.4, 54.0), "L2": (42.7, 38.2, 52.3, 47.8), "R12": (71.6, 6.2, 81.9, 8.8), "R2": (60.5, 39.7, 70.7, 42.3),
-      "J4": (83.5, 4.6, 99.8, 16.8)}
+WR = {"C1": (33.2, 5.6, 37.8, 8.9), "C2": (33.2, 10.1, 37.8, 13.4), "C3": (33.2, 14.6, 37.8, 17.9), "C4": (33.2, 19.1, 37.8, 22.4), "C5": (36.7, 43.0, 39.3, 48.0), "C6": (32.5, 43.0, 35.1, 48.0),
+      "C7": (30.5, 55.0, 40.5, 65.0), "C8": (14.0, 31.0, 16.6, 36.0), "C9": (29.0, 32.5, 34.2, 37.5), "C10": (36.3, 33.0, 38.9, 38.0), "C11": (70.2, 28.0, 72.8, 33.2), "C12": (77.6, 39.1, 82.7, 41.7),
+      "C13": (71.6, 13.2, 76.7, 15.8), "C14": (70.4, 35.0, 75.6, 40.2), "D1": (18.8, 52.8, 29.0, 55.6), "D2": (10.0, 59.7, 22.8, 63.3), "D3": (87.4, 63.2, 92.9, 69.2), "D4": (93.9, 63.2, 99.4, 69.2),
+      "F1": (14.9, 40.3, 18.1, 50.8), "J3": (10.0, 70.2, 20.0, 79.3), "J4": (83.5, 4.6, 99.8, 16.8), "J5": (25.0, 70.2, 55.0, 79.3), "J6": (57.0, 70.2, 87.1, 79.3), "L1": (44.5, 30.5, 69.4, 55.5),
+      "L2": (20.7, 38.2, 30.3, 47.8), "R1": (33.3, 27.0, 46.1, 30.2), "R2": (41.8, 57.9, 52.1, 60.5), "R3": (71.6, 2.7, 81.9, 5.3), "R4": (41.8, 61.1, 52.1, 63.7), "R5": (41.8, 64.3, 52.1, 66.9),
+      "R6": (73.2, 43.8, 75.8, 54.0), "R7": (76.4, 43.8, 79.0, 54.0), "R8": (79.6, 43.8, 82.2, 54.0), "R9": (82.8, 43.8, 85.4, 54.0), "R10": (86.0, 43.8, 88.6, 54.0), "R11": (54.2, 61.1, 64.4, 63.7),
+      "R12": (71.6, 6.2, 81.9, 8.8), "R13": (71.6, 9.7, 81.9, 12.3), "R14": (54.2, 57.9, 64.4, 60.5), "R15": (71.6, 16.7, 81.9, 19.3), "SW1": (91.1, 46.4, 97.2, 52.5), "SW2": (91.1, 55.6, 97.2, 61.7),
+      "U1": (77.9, 21.5, 96.1, 36.0), "U2": (17.5, 30.8, 27.6, 35.3), "U3": (65.7, 59.1, 86.1, 65.5)}
 WR_STEPS = [("#5e35b1", "Surface-mount", "U1  C1 C2 C3 C4"), ("#8e5a2b", "Resistors", "R1 to R15"), (RED, "Diodes", "D1  D2"), ("#d35400", "Small capacitors", "C5 C6 C8 C10 C11 C12 C13"),
-            ("#1565c0", "Chip, buttons, fuse", "U3  SW1 SW2  F1"), ("#00838f", "Connectors", "J3 J4 J5 J6"), ("#37474f", "Tall parts", "C7 C9  L2  U2"), ("#2e7d32", "Choke", "L1"), ("#ad1457", "LEDs", "D3  D4")]
+            ("#1565c0", "Chip, buttons, fuse", "U3  SW1 SW2  F1"), ("#00838f", "Connectors", "J3 J4 J5 J6"), ("#37474f", "Tall parts", "C7 C9 C14  L2  U2"), ("#2e7d32", "Choke", "L1"), ("#ad1457", "LEDs", "D3  D4")]
 
 
 def wr_board(s, X, Y, k, fit, steps):
@@ -449,16 +449,16 @@ def wr_board(s, X, Y, k, fit, steps):
             x1, y1, x2, y2 = WR[n]; x, y, w, h = X + x1 * k, Y + y1 * k, (x2 - x1) * k, (y2 - y1) * k; mx, my = x + w / 2, y + h / 2
             if n == "L1":
                 s.circ(mx, my, w / 2, "none", "#fff", 28); s.circ(mx, my, w / 2 - 6, "none", c, 24); s.text(mx, my + 6, "L1", 17, INK, "middle", True); continue
-            if n in ("C7", "C9", "L2", "D3", "D4"): s.circ(mx, my, w / 2, c, "#fff", 2)
+            if n in ("C7", "C9", "C14", "L2", "D3", "D4"): s.circ(mx, my, w / 2, c, "#fff", 2)
             else: s.rect(round(x, 1), round(y, 1), round(w, 1), round(h, 1), c, "#fff", 1.5, 3)
             tall = h > w * 1.8; sz = 12 if min(w, h) < 24 else 16
             if tall: s.raw(f'<text transform="translate({mx + sz * .36:.1f},{my:.1f}) rotate(-90)" font-size="{sz}" fill="#fff" text-anchor="middle" font-weight="700">{n}</text>')
             else: s.text(mx, my + sz * .36, n, sz, "#fff", "middle", True)
     white = lambda x1, y1, x2, y2: s.line([(X + x1 * k, Y + y1 * k), (X + x2 * k, Y + y2 * k)], "#fff", 5)
-    if "D1" in fit: white(47.2, 52.8, 47.2, 55.2)
+    if "D1" in fit: white(27.3, 53, 27.3, 55.4)
     if "D2" in fit: white(12.2, 60, 12.2, 63)
     plus = lambda x, y: (s.circ(X + x * k, Y + y * k, 8, "#fff", RED, 2), s.text(X + x * k, Y + y * k + 6, "+", 17, RED, "middle", True))
-    if "C7" in fit: plus(40.6, 57.6); plus(58.9, 32.6); plus(91.9, 64.6); plus(98.3, 64.6); s.circ(X + 85.4 * k, Y + 62.3 * k, 6, "#fff", "#fff", 0); s.line([(X + 45.4 * k, Y + 31.1 * k), (X + 54.7 * k, Y + 31.1 * k)], "#fff", 4); s.circ(X + 91.9 * k, Y + 24.5 * k, 8, GOLD, "#fff", 2)
+    if "C7" in fit: plus(31.6, 57.2); plus(29.3, 33.1); plus(70.8, 35.6); plus(91.9, 64.6); plus(98.3, 64.6); s.circ(X + 85.4 * k, Y + 62.3 * k, 6, "#fff", "#fff", 0); s.line([(X + 17.9 * k, Y + 31.1 * k), (X + 27.2 * k, Y + 31.1 * k)], "#fff", 4); s.circ(X + 91.9 * k, Y + 24.5 * k, 8, GOLD, "#fff", 2)
 
 
 def fig_wr_switch():
@@ -483,7 +483,7 @@ def fig_wr_shack():
 
 
 def fig_wr_polarity():
-    s = Svg(1000, 640); names = [("Diodes", "D1, D2"), ("LEDs", "D3 green, D4 red"), ("Big capacitors", "C7, C9"), ("Driver chip", "U3"), ("Regulator", "U2"), ("WiFi module", "U1")]
+    s = Svg(1000, 640); names = [("Diodes", "D1, D2"), ("LEDs", "D3 green, D4 red"), ("Big capacitors", "C7, C9, C14"), ("Driver chip", "U3"), ("Regulator", "U2"), ("WiFi module", "U1")]
     foot = ["Band to the square pad, marked K", "Long lead to the ROUND pad", "Long lead to the + mark", "Notch toward the LEDs", "Metal tab toward the coax jacks", "Socket at the top right corner"]
     for i, ((n, r), ft) in enumerate(zip(names, foot)):
         x, y = 8 + (i % 3) * 331, 8 + (i // 3) * 316; s.rect(x, y, 322, 306, "#fff", RED, 3, 10); cx, cy = x + 161, y + 158
@@ -512,17 +512,17 @@ def fig_wr_polarity():
 
 
 def fig_wr_choke():
-    s = Svg(1000, 520); cx, cy, ro, ri = 290, 265, 150, 92
-    s.circ(cx, cy, ro, "#455a64", INK, 2); s.circ(cx, cy, ri, "#fff", INK, 2); N = 16; a0, a1 = 100, 350  # degrees, counterclockwise from the right
-    P = lambda r, d: (cx + r * math.cos(math.radians(d)), cy - r * math.sin(math.radians(d)))
+    s = Svg(1000, 520); cx, cy, ro, ri = 330, 265, 150, 92
+    s.circ(cx, cy, ro, "#455a64", INK, 2); s.circ(cx, cy, ri, "#fff", INK, 2); N = 16; a0, a1 = 100, 350  # degrees, clockwise from the left
+    P = lambda r, d: (cx - r * math.cos(math.radians(d)), cy - r * math.sin(math.radians(d)))
     st = (a1 - a0) / (N - 1)
     for i in range(N):
         d = a0 + i * st; s.line([P(ri - 9, d), P(ro + 9, d)], "#d35400", 9); x, y = P(ri - 26, d); s.text(x, y + 5, str(i + 1), 14, INK, "middle", True)
-    s.line([P(ro + 9, a0), (cx, 60), (cx, 38)], "#d35400", 7); s.line([P(ro + 9, a1), (cx + 215, cy), (cx + 235, cy)], "#d35400", 7)
-    s.circ(cx, 34, 13, GOLD, INK, 2); s.circ(cx + 240, cy, 13, GOLD, INK, 2); s.text(cx + 24, 40, "Start: top pad", 18, INK, "start", True); s.text(cx + 170, cy - 26, "End: right pad", 18, INK, "start", True)
+    s.line([P(ro + 9, a0), (cx, 60), (cx, 38)], "#d35400", 7); s.line([P(ro + 9, a1), (cx - 215, cy), (cx - 235, cy)], "#d35400", 7)
+    s.circ(cx, 34, 13, GOLD, INK, 2); s.circ(cx - 240, cy, 13, GOLD, INK, 2); s.text(cx + 24, 40, "Start: top pad", 18, INK, "start", True); s.text(cx - 190, cy - 34, "End: left pad", 18, INK, "end", True)
     s.circ(cx, cy, 24, "#eceff1", INK, 2); s.text(cx, cy + 5, "nylon", 14, INK, "middle")
-    s.text(620, 330, "Count the wires inside the hole.", 19, INK, "start", True); s.text(620, 358, "There must be 16.", 19, RED, "start", True)
-    s.text(620, 396, "Keep the turns side by side and never\ncrossing. Leave the gap between the two\nends, at the top right.", 17, GREY)
+    s.text(600, 230, "Count the wires inside the hole.", 19, INK, "start", True); s.text(600, 258, "There must be 16.", 19, RED, "start", True)
+    s.text(600, 296, "Keep the turns side by side and never\ncrossing. Leave the gap between the two\nends, at the top left.", 17, GREY)
     save(s, "../../wireless-remote/images/choke.png")
 
 
@@ -536,7 +536,7 @@ def fig_wr_wiring():
         for x, y in (a, b): s.circ(x, y, 7, "#fff", c, 3)
         s.circ(a[0], a[1] - 25, 10, "#fff", c, 2); s.text(a[0], a[1] - 19, name, 16, c, "middle", True)
     # short coax: center conductor and shield are shown separately at each end
-    c1, g1 = w(57, 14), w(47.88, 4.88); c2, g2 = q(2, -8), q(9.12, -9.12); top, left = 14, 16
+    c1, g1 = w(15, 14), w(5.88, 4.88); c2, g2 = q(2, -8), q(9.12, -9.12); top, left = 14, 16
     path = [(c1[0], top + 30), (c1[0], top), (left, top), (left, c2[1] - 60)]
     s.line(path, "#fff", 17); s.line(path, COAX, 13)
     s.line([(c1[0], top + 30), c1], RED, 5); s.line([(c1[0] - 5, top + 30), g1], "#2e7d32", 5); s.line([(left, c2[1] - 60), (left, c2[1] - 6), c2], RED, 5); s.line([(left + 5, c2[1] - 60), (g2[0], c2[1] - 60), g2], "#2e7d32", 5)
@@ -574,10 +574,10 @@ def box_holes(B):
                 for _ in range(q): dx, dy = -dy, dx
                 H.append(("long" if q == 0 else "short", *sw((a[0] + dx, a[1] + dy)), 3.4, ""))
         for lo, sh in LEDS.values(): H.append(("led", *sw(((lo[0] + sh[0]) / 2, (lo[1] + sh[1]) / 2)), 5.2, ""))
-        H += [("long", *sw((9.12, -9.12)), 3.4, "TRX ground" if k == 0 else ""), ("long", *sw((69.28, -40)), 3.4, ""), ("optional", *sw((33.81, -72.5)), 3.4, "")]
-    H.append(("jack", *rem(15, 14), 16, "COAX"))
-    H += [("long", *rem(x, y), 3.4, "") for x, y in ((5.88, 4.88), (5.88, 23.12), (24.12, 4.88), (24.12, 23.12), (4.5, 75.4), (95.4, 75.4))]
-    H += [("long", *rem(47.88, 23.12), 3.4, "RF OUT ground")] + [("optional", *rem(x, y), 3.4, "") for x, y in ((47.88, 4.88), (66.12, 4.88), (66.12, 23.12))]
+        H += [("long", *sw((9.12, -9.12)), 3.4, "TRX ground" if n == 0 else ""), ("long", *sw((69.28, -40)), 3.4, ""), ("optional", *sw((33.81, -72.5)), 3.4, "")]
+    H.append(("jack", *rem(57, 14), 16, "COAX"))
+    H += [("long", *rem(x, y), 3.4, "") for x, y in ((47.88, 4.88), (47.88, 23.12), (66.12, 4.88), (66.12, 23.12), (4.5, 75.4), (95.4, 75.4))]
+    H += [("long", *rem(24.12, 4.88), 3.4, "RF OUT ground")] + [("optional", *rem(x, y), 3.4, "") for x, y in ((5.88, 4.88), (5.88, 23.12), (24.12, 23.12))]
     return H + [("wifi", *out(*B["wifi"]), 6.5, "WiFi"), ("drain", *out(*B["drain"]), 3, "drain")]
 
 

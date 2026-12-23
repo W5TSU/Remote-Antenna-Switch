@@ -10,6 +10,8 @@ Controls the antenna switch over WiFi, with no control cable. Power for the swit
 
 > **This is a new design. It has not been built or tested.** The circuit and board pass KiCad's checks. The firmware compiles and its logic passes tests on a PC, but it has never run on a real board. The radio figures below are calculated, not measured.
 
+**This is revision 1.1.** The COAX and RF OUT jacks traded places, so COAX is centered under the antenna jacks in a six antenna case. C14 was added beside the ESP32. The number is printed on the back of the board. Do not mix files from revision 1.0 with these.
+
 ## You need two boards
 
 The 12 V has to be put onto the coax in the shack and taken off at the switch. The same board does both jobs. OSH Park sends three, so one order covers both ends.
@@ -61,7 +63,7 @@ There is a [3D printed case](case/README.md) for 3 or 6 antennas, with a mast mo
 
 | Board | Mouser | DigiKey | About |
 |---|---|---|---|
-| Switch end | `orders/mouser-switch-end.csv` | `orders/digikey-switch-end.csv` | $53 |
+| Switch end | `orders/mouser-switch-end.csv` | `orders/digikey-switch-end.csv` | $54 |
 | Shack end | `orders/mouser-shack-end.csv` | `orders/digikey-shack-end.csv` | $30 |
 
 Prices are from Mouser in December 2026. The DigiKey files use manufacturer part numbers, and DigiKey stock has not been checked. Stock was low on the 10 nF 630 V capacitors (172), so check those first.
