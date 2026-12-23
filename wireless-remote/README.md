@@ -59,7 +59,7 @@ See the [projected specifications](../SPECIFICATIONS.md) for more figures and th
 
 ## Order it
 
-**Boards:** upload `hardware/wireless-remote.kicad_pcb` to [OSH Park](https://oshpark.com). It is 100 x 80 mm, 2 layers, about **$62** for three. Use `orders/oshpark-gerbers.zip` if the upload fails.
+**Boards:** upload `orders/oshpark-gerbers.zip` from this folder to [OSH Park](https://oshpark.com), without unzipping it. It is 100 x 80 mm, 2 layers, about **$62** for three. Check that the white printing shows in the previews, on both sides.
 
 **Parts:**
 

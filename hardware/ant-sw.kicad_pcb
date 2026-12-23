@@ -23270,7 +23270,7 @@
 	)
 	(gr_text "Licensed under the Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)\nhttp://creativecommons.org/licenses/by-sa/4.0/\n\nRemoteQTH.com\nhttp://remoteqth.com/modular-antenna-switch.php"
 		(at 0 11 0)
-		(layer "F.SilkS")
+		(layer "Cmts.User")
 		(uuid "ceffd91d-677b-41c5-a055-a402a4f48d49")
 		(effects
 			(font

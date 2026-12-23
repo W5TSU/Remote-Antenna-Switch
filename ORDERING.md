@@ -5,7 +5,7 @@ For more antennas, see [Bigger switches](#bigger-switches).
 
 | Order | From | File | About |
 |---|---|---|---|
-| Bare boards (set of 3) | OSH Park | `hardware/ant-sw.kicad_pcb` | $56 |
+| Bare boards (set of 3) | OSH Park | `orders/oshpark-gerbers.zip` | $56 |
 | Parts for one board | Mouser **or** DigiKey, not both | `orders/mouser-bom.csv` or `orders/digikey-bom.csv` | $67 at Mouser, $72 at DigiKey |
 
 Prices are estimates from December 2026, before shipping and tax. The DigiKey prices are less certain, so go by your cart. [See the price of each part](#what-the-parts-cost).
@@ -14,7 +14,7 @@ Order the parts first, or at least load the cart. If something is out of stock, 
 
 ## 1. Order the boards from OSH Park
 
-1. Go to [oshpark.com](https://oshpark.com) and drop `hardware/ant-sw.kicad_pcb` onto the upload box. You don't need Gerbers.
+1. Go to [oshpark.com](https://oshpark.com) and drop **`orders/oshpark-gerbers.zip`** onto the upload box. Do not unzip it.
 2. Check what it reports:
    - **2 layers**
    - **About 3.34 x 3.34 inches**
@@ -23,7 +23,11 @@ Order the parts first, or at least load the cart. If something is out of stock, 
 4. Choose the standard **2 Layer Prototype** service (1.6 mm thick, 1 oz copper). It ships in 9-12 days. **Super Swift** costs twice as much and ships in about 5 business days.
 5. Leave the quantity at **3**, the minimum, and check out.
 
-If the upload fails, use `orders/oshpark-gerbers.zip` instead.
+**The white printing must show in the previews,** on both sides: the part labels, RemoteQTH.com and the W5TSU logo. If it is missing, do not order.
+
+**Why the zip?** Uploading `hardware/ant-sw.kicad_pcb` gave the warning "We couldn't find a silkscreen layer". Silkscreen is the white printing. The board would still work, but it could arrive with no labels. The zip holds the printing as separate files under the names OSH Park looks for.
+
+These messages are normal: blank paste layers, fill zones not updated, drilled slots found, and two drill files merged.
 
 **Bare copper at two board edges is normal.** It is there so boards placed side by side can be soldered together. It is closer to the edge than OSH Park recommends, so check those edges for burrs when the boards arrive.
 
